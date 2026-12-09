@@ -86,7 +86,7 @@ function $run(){
     if(wf.width!==Math.round(W*dp)||wf.height!==Math.round(H*dp)){wf.width=Math.round(W*dp);wf.height=Math.round(H*dp)}
     const x=wf.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);
     _M.$('cFine').setAttribute('aria-pressed',String(fine));_M.$('cFine').textContent=fine?'微調整中(タップでザックリ指定に戻る)':'微調整';
-    if(!_M.cur){['caR','caL','czR','czL','cbP','cbA'].forEach(id=>_M.$(id).disabled=true);return}
+    if(!_M.cur){return}
     loadPk();
     /* v472: 消した所(グレー)は詰めて、細い縞のすき間(GP px)だけ見せる(修正モードでは全部見せる)。u=表示上の時間 */
     {const D=_M.cur.d||1;if(zClip!==_M.cur||zw==null){zClip=_M.cur;zw=D+2*edgePad();frz=null}
@@ -121,45 +121,8 @@ function $run(){
       const kf=cwMode==='kf';/* v683: ズーム・位置の◇は波形の上(青) */vtOf().forEach(([t])=>{if(t2u(t)<A||t2u(t)>B)return;const X=sx(t),y=9;x.beginPath();x.moveTo(X,y-6);x.lineTo(X+6,y);x.lineTo(X,y+6);x.lineTo(X-6,y);x.closePath();x.fillStyle=kf?'#2f6bff':'rgba(47,107,255,.6)';x.fill();x.strokeStyle='#fff';x.lineWidth=1;x.stroke()});vk.forEach(([t])=>{if(t2u(t)<A||t2u(t)>B)return;const X=sx(t),y=H-8;x.beginPath();x.moveTo(X,y-6);x.lineTo(X+6,y);x.lineTo(X,y+6);x.lineTo(X-6,y);x.closePath();x.fillStyle=kf?'#ff9f1a':'rgba(255,159,26,.55)';x.fill();x.strokeStyle='#fff';x.lineWidth=1;x.stroke()})}
     x.fillStyle=warn;x.fillRect(sx(lpT!=null?lpT:phT!=null?phT:_M.pv.currentTime)-1,0,2.5,H)
     if(!fine&&B-A<cmap.U+2*edgePad()-0.01){x.fillStyle=g('--muted');const U=Math.max(0.1,cmap.U),bw=Math.max(16,W*(B-A)/U);x.globalAlpha=.6;x.fillRect(Math.max(0,Math.min(W-bw,W*A/U)),H-3,bw,3);x.globalAlpha=1}
-    ['caR','caL','czR','czL'].forEach(id=>_M.$(id).disabled=!s);['cbP','cbA'].forEach(id=>_M.$(id).disabled=false);
-    drawMini();
+    
   }
-  /* v457: 波形の下に、今の動画の残す範囲だけをつなげたタイムライン(切った所は出ない。無音削除のパネル中は無音も抜く)
-     v459: 字幕ページの文字のタイムラインと同じ形。角の丸い箱=残す範囲1つ。再生ヘッドは真ん中、幅は波形と同じ秒数(波形の拡大・スワイプと連動)。
-     タップ=その範囲を選んで頭へ。箱の端をなぞる=その範囲の長さを変える(後ろの箱も一緒にずれる)。2本指=拡大(波形も一緒) */
-  let mMap=null;
-  function miniList(){if(!_M.cur)return[];const rs=mine().slice().sort((a,b)=>a.start-b.start);const sm=window.silMarks&&silMarks.get(_M.cur);const L=[];let o=0;
-    rs.forEach(q=>{let parts=[[q.start,q.end]];if(sm&&sm.length){parts=[];let a=q.start;sm.forEach(([p,r])=>{if(r<=a||p>=q.end)return;if(p-a>0.1)parts.push([a,p]);a=Math.max(a,r)});if(q.end-a>0.1)parts.push([a,q.end])}
-      parts.forEach(([a,b])=>{L.push({s:q,a,b,o0:o,o1:o+b-a,whole:!(sm&&sm.length)});o+=b-a})});return L}
-  const miniT=(L,ht)=>{for(const m of L){if(ht<m.a)return m.o0;if(ht<=m.b)return m.o0+ht-m.a}return L.length?L[L.length-1].o1:0};
-  function drawMini(){const c=_M.$('cmt');if(!c)return;const W=c.clientWidth,H=c.clientHeight;if(!W)return;const dp=devicePixelRatio||1;
-    if(c.width!==Math.round(W*dp)||c.height!==Math.round(H*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}
-    const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);mMap=null;if(!_M.cur)return;
-    const L=miniList(),cs=getComputedStyle(document.documentElement),acc=cs.getPropertyValue('--accent').trim(),fg=cs.getPropertyValue('--fg').trim()||'#fff',warn=cs.getPropertyValue('--warn').trim()||'#d33';
-    const ht=lpT!=null?lpT:phT!=null?phT:_M.pv.currentTime,hit=miniT(L,ht),Tw=wmap?Math.max(0.2,wmap.B-wmap.A):(_M.cur.d||1),A=hit-Tw/2,sx=t=>(t-A)/Tw*W,sel=okSel();
-    mMap={A,Tw,W,L};c.dataset.z=((_M.cur.d||1)/Tw).toFixed(2);
-    L.forEach(m=>{const X0=sx(m.o0)+1,X1=sx(m.o1)-1;if(X1<0||X0>W)return;const w=Math.max(4,X1-X0);
-      x.fillStyle=acc;x.globalAlpha=.85;x.beginPath();x.roundRect?x.roundRect(X0,4,w,H-8,6):x.rect(X0,4,w,H-8);x.fill();x.globalAlpha=1;
-      if(pk){x.save();x.beginPath();x.rect(X0,4,w,H-8);x.clip();x.fillStyle='rgba(255,255,255,.55)';for(let px=Math.floor(Math.max(X0,0));px<Math.min(X1,W);px+=2){const ta=m.a+(px-X0)/(X1-X0)*(m.b-m.a),tb=m.a+(px+2-X0)/(X1-X0)*(m.b-m.a);let v=0;for(let i=Math.floor(ta*50);i<=Math.ceil(tb*50)&&i<pk.length;i++)if(pk[i]>v)v=pk[i];const h=Math.max(1,v/255*(H-14));x.fillRect(px,(H-h)/2,1.2,h)}x.restore()}
-      if(sel&&m.s===sel){x.strokeStyle=fg;x.lineWidth=2.5;x.beginPath();x.roundRect?x.roundRect(X0,4,w,H-8,6):x.rect(X0,4,w,H-8);x.stroke()}});
-    c.dataset.n=L.filter(m=>sx(m.o1)>0&&sx(m.o0)<W).length;c.dataset.e=JSON.stringify(L.map(m=>[Math.round(sx(m.o0)),Math.round(sx(m.o1))]));
-    x.fillStyle=warn;x.fillRect(W/2-1,0,2.5,H)}
-  {const c=_M.$('cmt');let D=null,pz=null;c.style.touchAction='pan-y';
-    c.addEventListener('touchmove',e=>{if(pz||(D&&D.mv))e.preventDefault()},{passive:false});
-    c.addEventListener('touchstart',e=>{if(e.touches.length===2){D=null;zoom();pz={d0:Math.max(10,Math.abs(e.touches[0].clientX-e.touches[1].clientX)),w0:zw}}},{passive:true});
-    c.addEventListener('touchmove',e=>{if(pz&&e.touches.length===2){setW(pz.w0*pz.d0/Math.max(10,Math.abs(e.touches[0].clientX-e.touches[1].clientX)));draw()}},{passive:true});
-    c.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
-    c.addEventListener('pointerdown',e=>{D=null;if(!mMap||pz)return;const r=c.getBoundingClientRect(),X=e.clientX-r.left,m=mMap,sx=t=>(t-m.A)/m.Tw*m.W;
-      let best=null,bd=17;m.L.forEach(q=>{if(!q.whole)return;[['a',q.o0],['b',q.o1]].forEach(([k,o])=>{const d=Math.abs(sx(o)-X);if(d<bd){bd=d;best={q,k}}})});
-      D={x0:e.clientX,X,mv:false,best,sc:m.Tw/m.W};if(best)try{c.setPointerCapture(e.pointerId)}catch(_){}});
-    c.addEventListener('pointermove',e=>{const d=D;if(!d||!d.best||pz)return;const dx=e.clientX-d.x0;if(!d.mv){if(Math.abs(dx)<5)return;d.mv=true;pushH();_M.pv.pause();d.a0=d.best.q.s.start;d.b0=d.best.q.s.end}
-      const s=d.best.q.s,o=mine().filter(q=>q!==s),dt=dx*d.sc;
-      if(d.best.k==='b'){const nx=o.filter(q=>q.start>=d.b0-1e-3).reduce((m,q)=>Math.min(m,q.start),_M.cur.d||1e9);s.end=Math.max(s.start+0.2,Math.min(nx,d.b0+dt));try{_M.pv.currentTime=Math.max(s.start,s.end-0.04)}catch(_){}}
-      else{const pv0=o.filter(q=>q.end<=d.a0+1e-3).reduce((m,q)=>Math.max(m,q.end),0);s.start=Math.min(s.end-0.2,Math.max(pv0,d.a0+dt));try{_M.pv.currentTime=s.start+0.001}catch(_){}}
-      wsel=s;_M.renderTL();draw()});
-    const up=()=>{const d=D;D=null;if(!d)return;if(d.mv){_M.resetOut();_M.renderSegs();_M.renderTL();draw();return}
-      if(!mMap)return;const m=mMap,t=m.A+d.X/m.W*m.Tw,h=m.L.find(q=>t>=q.o0&&t<=q.o1);if(h){wsel=h.s;_M.pv.pause();try{_M.pv.currentTime=h.a+0.001}catch(_){}phT=null;_M.renderTL();draw()}};
-    c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{D=null})}
   window.cwfDraw=draw;
   /* 再生中は再生ヘッドが真ん中まで来たら波形が流れる */
   /* ▶▶: 残す範囲だけを続けて再生(間は飛ばす)。動画を2つ使い、次の範囲の頭を先に用意しておいて切り替える(止まらないように) */
@@ -208,7 +171,7 @@ function stopChain(noSeek){if(!chain)return;const A=cvs[chain.act],t=A.currentTi
       const buf=ctx.createBuffer(2,d.L.length,d.sr);buf.copyToChannel(d.L,0);buf.copyToChannel(d.R,1);const n=ctx.createBufferSource();n.buffer=buf;n.connect(ctx.destination);
       if(when<ctx.currentTime+0.05)when=ctx.currentTime+0.05;n.start(when);me.nodes.push(n);me.map.push({w:when,d:buf.duration,a:x});when+=buf.duration}
     me.done=true;me.end=when}
-  document.querySelector('#s1 section.b').addEventListener('pointerdown',e=>{if(ap&&!e.target.closest('#cbA,#silP'))apStop()},true);
+  document.querySelector('#s1 section.b').addEventListener('pointerdown',e=>{if(ap&&!e.target.closest('#silP'))apStop()},true);
   function startChain(source){let rs=source?source.slice():mine().slice().sort((a,b)=>a.start-b.start);
     /* v453: 無音削除のパネルを開いている時は、切った後の状態で再生 */{const sm=window.silMarks&&silMarks.get(_M.cur);if(sm&&sm.length){const o=[];rs.forEach(q=>{let a=q.start;sm.forEach(([x,y])=>{if(y<=a||x>=q.end)return;if(x-a>0.1)o.push({...q,start:a,end:x});a=Math.max(a,y)});if(q.end-a>0.1)o.push({...q,start:a,end:q.end})});rs=o}if(window.silPr<2){if(!rs.length){_M.cutMsg('残す範囲がありません');return}apStart(rs,2-window.silPr);return}}if(!rs.length){_M.cutMsg('残す範囲がありません');return}
     const t=_M.pv.currentTime;let i=rs.findIndex(q=>t>=q.start&&t<q.end-0.05),st=t;if(i<0){i=rs.findIndex(q=>q.start>=t);if(i<0)i=0;st=rs[i].start}
@@ -220,7 +183,7 @@ function stopChain(noSeek){if(!chain)return;const A=cvs[chain.act],t=A.currentTi
     phT=st;if(A.readyState>=2&&!A.seeking)go();else{A.addEventListener('seeked',go,{once:true});A.addEventListener('canplay',go,{once:true});setTimeout(()=>go(true),1500)}}
   /* v498: 元動画一覧のサムネから、その元動画に残る範囲だけを続けて再生する */
   window.cutPreviewSource=ranges=>{if(!_M.cur)return;const c=_M.cur,rs=[];ranges.slice().sort((a,b)=>a.start-b.start).forEach(q=>{const last=rs[rs.length-1];if(last&&q.start<=last.end+.001)last.end=Math.max(last.end,q.end);else rs.push({...q})});if(!rs.length)return;apStop();stopChain();_M.pv.pause();const go=()=>{if(_M.cur!==c)return;try{_M.pv.currentTime=rs[0].start+.001}catch(e){}startChain(rs)};if(_M.pv.readyState>=1)go();else _M.pv.addEventListener('loadedmetadata',go,{once:true})};
-  document.querySelector('#s1 section.b').addEventListener('pointerdown',e=>{if(chain&&!e.target.closest('#cbA,#cwPlay,.stage'))stopChain()},true);
+  document.querySelector('#s1 section.b').addEventListener('pointerdown',e=>{if(chain&&!e.target.closest('#cwPlay,.stage'))stopChain()},true);
   /* ▶‖の終わり: pEndで止めて、pRet(範囲の先頭)に戻す */
   let pRet=null;
   /* v156: スマホは止めるのが少し遅れて範囲外の声が入るので、約0.06秒手前で音を消して止める(v157: まだ入ったので0.12秒に) */
@@ -268,16 +231,8 @@ function stopChain(noSeek){if(!chain)return;const A=cvs[chain.act],t=A.currentTi
   function histOnce(){const now=Date.now();if(now-lastH>1500)pushH();lastH=now}
   function commit(side){const k=_M.segs.indexOf(wsel);_M.resetOut();_M.renderSegs();wsel=_M.segs[k]||null;_M.renderTL();seekEdge(side);draw()}
   function seekEdge(side){const s=okSel();if(!s)return;_M.pv.pause();pEnd=null;try{_M.pv.currentTime=side<0?s.start+0.001:Math.max(s.start,s.end-1/_M.FPS)}catch(e){}}
-  function trim(side,grow){const s=okSel();if(!s)return;histOnce();edge(s,side,side<0?s.start+(grow?-1:1)/_M.FPS:s.end+(grow?1:-1)/_M.FPS);commit(side)}
-  _M.$('caR').onclick=()=>trim(-1,false);_M.$('caL').onclick=()=>trim(-1,true);_M.$('czR').onclick=()=>trim(1,true);_M.$('czL').onclick=()=>trim(1,false);
   /* v473: 修正中は消した所(グレー)も飛ばさず、今の位置からそのまま再生 */const fixPlay=()=>{if(ap)apStop();if(chain)stopChain();if(!_M.pv.paused){_M.pv.pause();return}pEnd=null;_M.pv.play().catch(()=>{})};
-  /* v682 */{const q=_M.$('cwPlay'),sh=()=>{const on=!_M.pv.paused||!!chain||!!ap;q.textContent=on?'⏸':'▶'};/* 残す範囲を続けて最後まで再生(▶▶と同じ)。範囲の終わりで止まって戻ることはない */q.onclick=()=>_M.$('cbA').click();['play','pause','ended','emptied'].forEach(ev=>_M.pv.addEventListener(ev,sh));setInterval(()=>{if(!_M.$('s1').hidden)sh()},250);sh()}
-  _M.$('cbP').onclick=()=>{if(!_M.cur)return;if(cwMode==='fix'){fixPlay();return}if(!_M.pv.paused){_M.pv.pause();pEnd=null;return}const s=okSel();
-    /* v155: 再生ヘッドのあるオレンジ範囲をそこから最後まで再生→止めて範囲の先頭へ。グレーにいる時は次のオレンジ範囲の先頭から */
-    const rs=mine().slice().sort((a,b)=>a.start-b.start),t=_M.pv.currentTime;
-    let r=rs.find(q=>t>=q.start&&t<q.end-0.05),st=t;if(!r){r=rs.find(q=>q.start>=t);if(!r){_M.cutMsg('この先に残す範囲がありません');return}st=r.start}
-    try{_M.pv.currentTime=st}catch(_){}pEnd=r.end;pRet=r.start;_M.pv.play().catch(()=>{})};
-  _M.$('cbA').onclick=()=>{if(!_M.cur)return;if(cwMode==='fix'){fixPlay();return}if(ap){apStop();return}if(chain){stopChain();return}if(!_M.pv.paused){_M.pv.pause();return}startChain()};
+  /* v682 */{const q=_M.$('cwPlay'),sh=()=>{const on=!_M.pv.paused||!!chain||!!ap;q.textContent=on?'⏸':'▶'};/* 残す範囲を続けて最後まで再生(▶▶と同じ)。範囲の終わりで止まって戻ることはない *//* v1081: 隠れていた▶▶(cbA)を消したので、その動きをここに */q.onclick=()=>{if(!_M.cur)return;if(cwMode==='fix'){fixPlay();return}if(ap){apStop();return}if(chain){stopChain();return}if(!_M.pv.paused){_M.pv.pause();return}startChain()};['play','pause','ended','emptied'].forEach(ev=>_M.pv.addEventListener(ev,sh));setInterval(()=>{if(!_M.$('s1').hidden)sh()},250);sh()}
   /* 波形の指操作 */
   function wfToast(t){let e=_M.$('wfT');if(!e){e=document.createElement('div');e.id='wfT';e.style.cssText='position:fixed;z-index:100002;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;font:700 15px/1.3 sans-serif;padding:8px 16px;border-radius:10px;pointer-events:none';document.body.appendChild(e)}
     const r=wf.getBoundingClientRect();e.textContent=t;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/2)+'px';e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},2000)}
@@ -434,9 +389,5 @@ window.blankKeep=(key,keep)=>{const del=_M.segs.filter(q=>q.bk&&q.bo===key&&!q.f
 window.fzImg=fzImg;
 window.fzIns=(key,t,sec,u)=>{fzImg(u);const bk=window.blankIns(key,t,sec);if(!bk)return null;const q=_M.segs.find(z=>z.bk===bk);if(!q)return null;q.fz={u,t,k:key};try{_M.renderSegs();saveState&&saveState()}catch(e){}return bk};
 window.fzAt=bk=>{const q=_M.segs.find(z=>z.bk===bk&&z.fz);return q?{bk,sec:_M.segD(q),u:q.fz.u}:null};
-_M.$('cTr').onclick=async()=>{if(!window.trSrc().length){_M.cdlg('先に残す範囲を作ってください',[['閉じる']]);return}_M.pv.pause();if(!window.subOpen)return;
-  const go=()=>{window.blankKeep(_M.cur.key,new Set());window.subOpen(true,false,true)};
-  if(window.subHas&&await window.subHas(_M.cur.key))_M.cdlg('字幕ページをまっさらにしてから始めます。\nこの動画の今の字幕は消えます。',[['まっさらにする',go],['やめる']]);else go()};
-_M.$('cTrR').onclick=()=>{if(!window.trSrc().length){_M.cdlg('先に残す範囲を作ってください',[['閉じる']]);return}_M.pv.pause();window.subOpen&&window.subOpen(true,true)};
 }
 return{fzImg,$run}};
