@@ -68,7 +68,7 @@ function $run(){
   const mine=()=>_M.cur?_M.segs.filter(s=>s.clip===_M.cur):[];
   const okSel=()=>{if(wsel&&(wsel.clip!==_M.cur||!_M.segs.includes(wsel)))wsel=null;return wsel};
   const pickAt=t=>mine().find(s=>t>=s.start-0.01&&t<=s.end+0.01)||null;
-  const pushH=()=>{_M.hist.push({segs:_M.segs.map(q=>({clip:q.clip,start:q.start,end:q.end,cn:q.cn,bk:q.bk,bg:q.bg,bo:q.bo,fz:q.fz,sp:q.sp,spd:q.spd,fx:_M.fxC(q.fx),nf:q.nf})),cur:_M.cur,clip:_M.cur});if(_M.hist.length>30)_M.hist.shift()};
+  const pushH=()=>{_M.hist.push({segs:_M.segs.map(q=>({clip:q.clip,start:q.start,end:q.end,cn:q.cn,bk:q.bk,bg:q.bg,bo:q.bo,fz:q.fz,sp:q.sp,spd:q.spd,fx:_M.fxC(q.fx),nf:q.nf})),cur:_M.cur,clip:_M.cur,mk:(mks.get(_M.cur)||[]).slice()});if(_M.hist.length>30)_M.hist.shift()};
   function loadPk(){if(!_M.cur){pk=null;pkClip=null;return}if(pkClip===_M.cur)return;pkClip=_M.cur;pk=null;const c=_M.cur;
     _M.clipPeaks(c).then(p=>{if(c===_M.cur&&pkClip===c){pk=p;draw()}})}
   const edgePad=()=>Math.max(0.15,(_M.cur.d||1)*0.04);
@@ -349,7 +349,7 @@ function stopChain(noSeek){if(!chain)return;const A=cvs[chain.act],t=A.currentTi
     if(cwMode==='kf'){if(d.y0-d.r.top>d.r.height/2){const h=snap(headT()),vk=vkOf(),px=(d.map.B-d.map.A)*6/d.r.width;if(!vk.some(([t])=>Math.abs(t-h)<px)){pushH();vk.push([h,volAt(h)]);vk.sort((a,b)=>a[0]-b[0]);volSet(a=>{a.vk=vk.map(q=>q.slice())});_M.resetOut();_M.renderSegs();wfToast('音量の◇を置きました')}draw()}else if(window.cutKfAdd&&cutKfAdd())wfToast('ズーム・位置の◇を置きました');return}
     /* v341: タップ=再生ヘッドの位置に中間点を置く。そこに既にあれば消す */
     const ms=mk(),h=headT(),px=(d.map.B-d.map.A)*6/d.r.width,k=ms.findIndex(q=>Math.abs(q-h)<px);
-    if(k>=0)ms.splice(k,1);else ms.push(snap(h));draw()};
+    /* v1080: ↺で戻せるように、置く・消す前に記録 */pushH();if(k>=0)ms.splice(k,1);else ms.push(snap(h));draw()};
   wf.addEventListener('pointerup',up);
   wf.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);lpT=null;delR=null;phT=null;frz=null;if(wdrag)clearTimeout(wdrag.lt);if(!ptrs.size){pinch=null;_M.dragBusy=false}const d=wdrag;wdrag=null;if(d&&d.moved&&fine&&d.s)commit(d.side)});
   /* 動画: タップ=再生/停止、長タップ=選んだ範囲を削除(確認) */
