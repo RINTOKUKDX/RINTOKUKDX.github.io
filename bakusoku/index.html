@@ -1179,7 +1179,7 @@ body.stPosOn #t_pv,body.stPosOn #t_pv2{filter:brightness(.3)}body:has(#t_pop.stT
   </div>
 </div>
 <div class="pop" id="pop" hidden></div>
-<script src="js/window-guard.js?v1069"></script><script src="js/ui.js?v1074"></script><script src="js/pages.js?v1083"></script><script src="js/heading.js?v1082"></script><script src="js/cut.js?v1081"></script><script src="js/export.js?v1078"></script><script src="js/bgm.js?v1077"></script><!-- v1074: 共通の画面部品 --><!-- v897: 窓ガード(v1069 で js/window-guard.js へ) -->
+<script src="js/window-guard.js?v1069"></script><script src="js/ui.js?v1074"></script><script src="js/ptedit.js?v1084"></script><script src="js/pages.js?v1083"></script><script src="js/heading.js?v1082"></script><script src="js/cut.js?v1081"></script><script src="js/export.js?v1078"></script><script src="js/bgm.js?v1077"></script><!-- v1074: 共通の画面部品 --><!-- v897: 窓ガード(v1069 で js/window-guard.js へ) -->
 
 <script>
 /* v311: 画面全体のピンチ拡大・ダブルタップ拡大はしない(どのページも)。波形などの部品の拡大縮小はそれぞれで動く */
@@ -1190,6 +1190,7 @@ document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:
 (function(){
 const $=id=>document.getElementById(id);
 /* v1074: 共通の画面部品(確認の窓 cdlg・お知らせ flashSel・読み込み待ち ldO)は js/ui.js。ここで受け取る(関数の巻き上げと同じく、本体のどこからでも使える) */const {cdlg,flashSel,ldO}=window.BKUI;
+/* v1084: テンプレート編集ページ(画面3・文字の見た目の編集)は js/ptedit.js(window.BKPtEdit)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _ptEdit=window.BKPtEdit({get $(){return $},get BIG(){return BIG},get CHANNEL(){return CHANNEL},get PFAM(){return PFAM},get PFONT(){return PFONT},get PT(){return PT},set PT(v){PT=v},get STN(){return STN},get TLT(){return TLT},set TLT(v){TLT=v},get chCenter(){return chCenter},get chDraw(){return chDraw},get chPick(){return chPick},get chSt(){return chSt},get clamp01(){return clamp01},get closeEd(){return closeEd},get fontFor(){return fontFor},get isGK(){return isGK},get items(){return items},set items(v){items=v},get noCH(){return noCH},set noCH(v){noCH=v},get pausePreview(){return pausePreview},get pc(){return pc},get ptClone(){return ptClone},get ptMerge(){return ptMerge},get renderPreview(){return renderPreview},get renderTimeline(){return renderTimeline},get selItem(){return selItem},set selItem(v){selItem=v},get styledText(){return styledText},get subtitle(){return subtitle},get sv(){return sv},set sv(v){sv=v},get telopPoint(){return telopPoint},get tltLoad(){return tltLoad},get tltStore(){return tltStore},get tpl(){return tpl},set tpl(v){tpl=v}}),{ptApply,ptOpen}=_ptEdit;
 /* v1083: ページ移動・⚙設定・容量・ホーム画面は js/pages.js(window.BKPages)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _pages=window.BKPages({get $(){return $},get THEME_C(){return THEME_C},get XBG(){return XBG},get bkey(){return bkey},get btnLayApply(){return btnLayApply},get btnLayOpen(){return btnLayOpen},get busy(){return busy},set busy(v){busy=v},get cAt(){return cAt},get cIdx(){return cIdx},get cLive(){return cLive},get cR(){return cR},set cR(v){cR=v},get ccol(){return ccol},get cdlg(){return cdlg},get clips(){return clips},get cloneItems(){return cloneItems},get cnLP(){return cnLP},get cornerPick(){return cornerPick},get cornerRebase(){return cornerRebase},get cornerSync(){return cornerSync},get corners(){return corners},set corners(v){corners=v},get cur(){return cur},set cur(v){cur=v},get curProj(){return curProj},set curProj(v){curProj=v},get cview(){return cview},set cview(v){cview=v},get exportX(){return exportX},get flashSel(){return flashSel},get fmtS(){return fmtS},get gt(){return gt},set gt(v){gt=v},get idbDel(){return idbDel},get idbGet(){return idbGet},get locate(){return locate},get num(){return num},get pBusy(){return pBusy},set pBusy(v){pBusy=v},get pDel(){return pDel},get pGet(){return pGet},get pList(){return pList},get pMenu(){return pMenu},get pOpen(){return pOpen},get pPut(){return pPut},get pSetCur(){return pSetCur},get pausePreview(){return pausePreview},get preGot(){return preGot},set preGot(v){preGot=v},get ptOpen(){return ptOpen},get pv(){return pv},get renderLanes(){return renderLanes},get renderSegs(){return renderSegs},set renderSegs(v){renderSegs=v},get resetOut(){return resetOut},get s2ExBtn(){return s2ExBtn},set s2ExBtn(v){s2ExBtn=v},get seekGlobal(){return seekGlobal},get segAt(){return segAt},get segD(){return segD},get segHist(){return segHist},get segMan(){return segMan},set segMan(v){segMan=v},get segRun(){return segRun},get segU(){return segU},set segU(v){segU=v},get segs(){return segs},set segs(v){segs=v},get select(){return select},get themeGet(){return themeGet},get themeHex(){return themeHex},get themeSet(){return themeSet},get tlThumb(){return tlThumb},set tlThumb(v){tlThumb=v},get total(){return total},get vidShot(){return vidShot},get viewR(){return viewR},get wfPre(){return wfPre},set wfPre(v){wfPre=v},get wfPrefetch(){return wfPrefetch},get wfQ(){return wfQ},set wfQ(v){wfQ=v},get xLP(){return xLP},get xLab(){return xLab},get xbgHalt(){return xbgHalt},get xbgShow(){return xbgShow}});
 /* v1082: 見出しテロップ(組み立て式)は js/heading.js(window.BKHeading)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _heading=window.BKHeading({get $(){return $},get PFONT(){return PFONT},get TPL(){return TPL},get actLane(){return actLane},set actLane(v){actLane=v},get askDelete(){return askDelete},get cdlg(){return cdlg},get clamp01(){return clamp01},get flashSel(){return flashSel},get fmt(){return fmt},get gt(){return gt},set gt(v){gt=v},get hexA(){return hexA},get insDlg(){return insDlg},get insMark(){return insMark},get items(){return items},set items(v){items=v},get laneName(){return laneName},get openEd(){return openEd},get pausePreview(){return pausePreview},get pushHist(){return pushHist},get renderLanes(){return renderLanes},get renderPreview(){return renderPreview},get rr(){return rr},get seekGlobal(){return seekGlobal},get selItem(){return selItem},set selItem(v){selItem=v},get tpl(){return tpl},set tpl(v){tpl=v},get tplInsert(){return tplInsert}}),{hdAll,hdAnimAt,hdAnimPlay,hdApply,hdDraw,hdEdOn,hdGet,hdHome,hdItemIns,hdLaneMenu,hdOf,hdPt,hdPvOn}=_heading;
 /* v1079: カット画面(音声波形と＞＜ボタン)は js/cut.js(window.BKCut)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _cut=window.BKCut({get $(){return $},get FPS(){return FPS},get bkey(){return bkey},get buzz(){return buzz},get cdlg(){return cdlg},get clipPeaks(){return clipPeaks},get clips(){return clips},get cloneItems(){return cloneItems},get cornerRebase(){return cornerRebase},get cornerSync(){return cornerSync},get corners(){return corners},set corners(v){corners=v},get cur(){return cur},set cur(v){cur=v},get cutMsg(){return cutMsg},get cview(){return cview},set cview(v){cview=v},get dctx(){return dctx},get dragBusy(){return dragBusy},set dragBusy(v){dragBusy=v},get fmt(){return fmt},get fxC(){return fxC},get gt(){return gt},set gt(v){gt=v},get hist(){return hist},set hist(v){hist=v},get insertGap(){return insertGap},get items(){return items},set items(v){items=v},get locate(){return locate},get mergeIn(){return mergeIn},get playing(){return playing},set playing(v){playing=v},get pump(){return pump},get pv(){return pv},get renderCut(){return renderCut},set renderCut(v){renderCut=v},get renderLanes(){return renderLanes},get renderPreview(){return renderPreview},get renderSegs(){return renderSegs},set renderSegs(v){renderSegs=v},get renderTL(){return renderTL},get resetOut(){return resetOut},get roAll(){return roAll},get scrub(){return scrub},set scrub(v){scrub=v},get seek(){return seek},get seekGlobal(){return seekGlobal},get segA(){return segA},get segD(){return segD},get segHist(){return segHist},get segRun(){return segRun},get segU(){return segU},set segU(v){segU=v},get segV(){return segV},get segs(){return segs},set segs(v){segs=v},get selA(){return selA},set selA(v){selA=v},get selB(){return selB},set selB(v){selB=v},get sortSegs(){return sortSegs},get spdOf(){return spdOf},get total(){return total},get vkAt(){return vkAt},get want(){return want},set want(v){want=v},get xAudR(){return xAudR}}),{fzImg}=_cut;
@@ -5604,8 +5605,8 @@ themeApply();
  document.addEventListener('touchend',e=>{const t=document.activeElement;if(!ok(t)||t._imeOK||!(e.target===t||(t.contains&&t.contains(e.target))))return;setTimeout(()=>{if(document.activeElement===t&&!t._imeOK)re(t)},60)},true);
  document.addEventListener('keydown',e=>{const t=e.target;if(e.keyCode!==229||!ok(t))return;const k0=Date.now();setTimeout(()=>{if(document.activeElement===t&&!t._imeRe&&!((t._imeAny||0)>=k0))re(t)},350)},true);
  window.__imeRe=t=>re(t||document.activeElement)}
-{const v=document.createElement('div');v.textContent='v1083';v.id='ver';v.style.cssText='position:fixed;right:6px;bottom:4px;font:10px/1 monospace;color:var(--muted);opacity:.7;pointer-events:none;z-index:99';document.body.appendChild(v)
-  /* v443: 開く度に今のバージョンを大きく出す(v796: ？の長押しでいつでも再表示) */const showBig=()=>{if(document.getElementById('verBig'))return;const s=document.createElement('div');s.id='verBig';s.textContent=v.textContent;/* v468: アプリ(箱)の中ならアプリのバージョンも */{const A=window.BakuApp;let t='';try{t=A?(A.appVer?'アプリ '+A.appVer():'アプリ ver'+A.ver()):''}catch(e){}if(t){const d=document.createElement('div');d.style.cssText='font-size:24px;text-align:center;opacity:.85';d.textContent=t;s.appendChild(d)}}/* v657: 新しい3つの版の変更を短く(版を上げる時は先頭に1行足す。smoke.py が確認) */const CHANGELOG=[['v1083','部品分け10回目: ページ移動・⚙設定・容量・ホーム画面(約330行)を js/pages.js に分けた(動きは同じ)'],['v1082','部品分け9回目: 見出しテロップ(組み立て式・約250行)を js/heading.js に分けた(動きは同じ)'],['v1081','使っていない機能の削除(カット画面): 隠れていた ＜＞(1コマ移動)・▶‖▶▶・◁▷・自動字幕・書き出して字幕・残す範囲だけのタイムラインを消した'],['v1080','カット画面の↺⟳で、中間点(黄色い線)も戻せるようにした'],['v1079','部品分け8回目: カット画面(音声波形と＞＜ボタン・約400行)を js/cut.js に分けた(動きは同じ)'],['v1078','部品分け7回目: 書き出し(約980行)を js/export.js に分けた(動きは同じ)'],['v1077','部品分け6回目: BGM(曲の一覧・登録・入れ替え)を js/bgm.js に分けた(動きは同じ)'],['v1076','部品分け5回目: 字幕ページ(約4400行)を別ファイル(js/subtitle.js)へ。動きは変わりません'],['v1075','プロジェクトを開く時、押したらすぐ読み込み待ち(バイク)を出す。開き直した直後も続けて出す(固まって見えないように)'],['v1074','部品分け4回目: 共通の画面部品(確認の窓・画面下のお知らせ・読み込み待ちのアニメ)を別ファイル(js/ui.js)へ。動きは変わりません'],['v1073','部品チェックは、ダメな時(赤)だけ出すように変更'],['v1072','部品チェック(確認用): 起動して6秒後に、部品ファイルと保存データの入口がこのスマホで正しく読めるかを画面下に出します(タップで消えます)。アプリの動きは変わりません'],['v1071','保存したプロジェクトが空で開く報告を受けて、v1070(保存データの入口を別ファイルへ)を元に戻しました'],['v1070','部品分け3回目: 保存データの入口(IndexedDB の読み書き)を別ファイル(js/store.js)へ'],['v1069','部品分け2回目: 窓ガード(窓を開いたら外を暗くして触れなくする仕組み)を別ファイル(js/window-guard.js)へ。動きは変わりません'],['v1068','部品分け1回目: 書き出し用の外部部品2つ(mp4box・mp4-muxer)を別ファイル(js/lib/)へ。動きは変わりません'],['v1067','字幕ページの下の段に🗑(🎥の左): 今アクティブな字幕クリップを削除。「元に戻す」を3秒'],['v1066','字幕と字幕のつなぎ目など字幕が出ていない所でも、SEボタンでSEを入れられる'],['v1065','カット画面で戻す(スワイプ)を続けた後に更新すると、同じ動画の別の部分が複製されて入るのを直す'],['v1064','同じ動画の同じ所がタイムラインに2回ある時、後ろの所にも字幕を出す(前は字幕が3個だけで1つが出っぱなしだった)'],['v1063','タイムライン: 横画面から縦に戻すとタイムラインがずれて再生ヘッドが見えなくなっていたのを直した'],['v1062','横画面のシークバー: 再生中に3秒触らなければ隠れる。どこかを触ると出て、出ている時に▶やバーで止めたり飛ばしたりできる(隠れている時の最初のタッチは出すだけ)。カット・字幕・ナレーション・タイムライン共通'],['v1061','字幕ページ・タイムライン: 文字(字幕・CH・見出し)を「画面に今出ている絵の時間」に合わせて出す(重い時に文字が絵より先に出てずれた)。字幕ページのCH・見出しは変わった時だけ描き直して軽く'],['v1060','横画面: シークバーを触っている間は再生画面のボタン(文字)を消す。下の白い帯(ナビゲーションバー)はアプリを新しくすると横の間は隠れて、縦の時も暗い色になる'],['v1059','字幕ページのCH・見出しは、タイムラインの物をそのまま出す(タイムラインで直した見出しが字幕ページに出なかった)。横画面: 下の白い帯と上のコーナーのタブを消した'],['v1058','横画面: カット・字幕/ナレーション・タイムラインでスマホを横にすると、再生画面だけを大きく表示(下にシークバー=▶・バー・時間)。字幕/ナレーションはバーに字幕の切れ目、タイムラインはコーナーの色と名前。テンプレートの窓は右に出る。⛶ボタン・ブラウザの全画面・最初のタップで全画面・テキストテンプレート編集の全画面は廃止'],['v1057','見出し(自分で作ったテロップ): 2つ目以降のクリップも出る時のアニメーション、全てのクリップで消える時のアニメーションが効くように(1つ目のクリップの出る時だけ動いていた)'],['v1056','タイムライン: 段が2つのレーン(見出しなど)でクリップをダブルタップしても、レーンが閉じたり別のレーン(ch)がアクティブになったりせず、文字の変更の窓が開く'],['v1055','字幕テンプレートを切り替えた時、前のスタイルが新しいテンプレートに無ければ新しいテンプレートの一番上のスタイルにする(グループで切り替えるとストロークが効かなかった)。SEの◀▶は端で止まらず、SEと一緒に画面の外へ切れて消えていく(左の再生ボタンの下を通る)'],['v1054','字幕ページのSE: 長さのつまみを右端の上半分の白い長方形に(下半分の◀▶と重ならない)。選んだSEが画面の外に出たら◀▶も隠す'],['v1053','字幕ページのSE: 選んだSE(白い枠)の右端の白い丸を左右に動かすと長さが変わる(ループのSE=ループの長さ、ループでないSE=音の終わりまでの間で短く)。↺で戻せる(SEの位置・音量・削除も↺で戻るように)'],['v1052','字幕タイムライン: 今の列のクリップの隙間に再生ヘッドを動かしても、もう1つの列に切り替わらない。もう1つの列のクリップに新しく入った時だけ切り替わる'],['v1051','字幕クリップの端に再生ヘッドを寄せた時、もう1つの字幕タイムラインへ勝手に切り替わらないようにした(端の近くでは今の列のまま)'],['v1050','v1046の「アクティブな字幕クリップの範囲から再生ヘッドが出ない」をやめて元に戻した(字幕1と2が勝手に切り替わらないのはそのまま)'],['v1049','前の版で分割してからつなげた空白字幕が、伸ばしても空白が伸びない・後ろがずれないのを直した(空白の印を付け直す)'],['v1048','字幕の列(字幕タイムライン2)で空白字幕の端を動かした時も、空白の長さが変わり後ろのクリップがずれるようにした(前は波形の操作だけ)'],['v1047','文字別編集の画面では、再生画面のSEボタン(♪)もほかのボタンと同じように隠す'],['v1046','字幕クリップをアクティブにしている間は、波形や字幕の列をスワイプしても再生ヘッドがそのクリップの外へ出ない(端でブルッ)。空いた所か別のクリップをタップすると外れる。字幕1と2が同じ場所にあっても字幕2の長さを調整できる'],['v1045','空白字幕を改行で分割すると、1つ目の字幕が空白の長さいっぱいに戻って後ろの字幕と重なるのを直した'],['v1044','動画の終わり近くで＋で字幕を入れた時、動画の終わりまでの長さにする(はみ出して縮められなくならない)'],['v1043','止まっている時に再生ヘッドを動かすと、字幕が有る方の字幕タイムラインへ自動でアクティブが移る(再生中・1/2を自分で選んだ直後・両方空の時は移らない)'],['v1042','一覧の窓を共通の部品にした(まず色の窓から。見た目と操作は今まで通り)'],['v1041','字幕クリップを上下に動かしている間、移る先に「ここに入ります」の点線の見本を出す(重なる時は赤)。移した後も列の高さを変えず、移った先が分かるように'],['v1040','✂️・字幕調整のモードの時も、字幕クリップを長押しして上下に動かすと字幕タイムライン1↔2へ移る'],['v1039','字幕タイムラインのクリップを長押しして上下に動かすと、字幕タイムライン1↔2へ移る(移す先の同じ時間に字幕がある時は移さない・元に戻せる)'],['v1038','色の調整にストローク(□使う・幅・色)を追加。その色を付けた字幕はストロークも変わる'],['v1037','再生中に空白(黒)の所に入ると画面のボタンが出てしまうのを直す(動画を止めて時間だけ進めている間も再生中として隠す)'],['v1036','フィルター・エフェクトのボタンを色と同じ扱いに(タップで無し→順に・長押しで色と同じ一覧・ボタンは各3つまで・字幕テンプレートの詳細設定は1つだけ)'],['v1035','v1034の✂️長押しの変更を元に戻す(スワイプの向きは今まで通り)。動画を消した時に、削られた字幕が消えたり長く伸びて次の字幕と重なったりするのを直す(削った字幕の元の時間を付け直す・同じ列のクリップは重ねない)'],['v1034','字幕ページの✂️長押しで、指を離す瞬間に少しずれると、赤く見せていた範囲と違う所(再生ヘッドの片側だけ)が消えて、字幕が残ってずれるのを直す(離す直前に向きが変わった時は、見せていた範囲を消す)'],['v1033','再生画面のスタイルのボタンを「色」のボタンに。タップで 無し→ピンク→赤→青→黄色→緑 と回す。長押しで色の一覧(追加・削除・並べ替え・調整)。色の一覧は全部の字幕テンプレートで共通。文字別編集では選んだ文字だけ'],['v1032','字幕ページ: SEボタンの長押しの窓が空になる(SE名しか出ない)のを直す。再生ヘッドに入れたSEのループは回数で止まる(初めは5回・SEの調整の「ループ回数」で1〜20回)'],['v1031','タイムラインの見出しを長押しした窓からクリップを削除できるように修正'],['v1030','字幕ページの動画モードに1コマ削除とフレーム単位の波形を追加'],['v1029','字幕修正窓を再生画面の下に固定し、長い入力は欄内でスクロール'],['v1028','字幕編集：完了ボタンと改行モードを一列に。分割・改行・グループで空行も残せます'],['v1027','字幕の修正窓を短くし、入力欄の下に「保存して閉じる」「文字別編集」「❌」を横並びにしました'],['v1026','字幕ページの⬅️➡️: 同じ動画が何度も使われていても、今いる所から隣のクリップへ移動する'],['v1025','ホームのプロジェクトカード: サムネイル画像の長押しでも削除確認が出るように修正'],['v1024','ホームのプロジェクト長押し削除: 指を離してから確認窓を表示し、余分なタップやスクロールによる誤動作を防止'],['v1023','字幕を直して保存した時、文字数が多くても勝手に次のクリップに分けないように(分けるのは改行した所だけ。生成の文字数は自動生成の時だけ使う)'],['v1022','カットページ: ◇がある動画で回転・ズームすると、同じ動画の別の残す範囲も一緒に回ってしまうのを直す(今の範囲だけ変わる)'],['v1021','タイムラインのFXに シネマ(上下の黒帯)・フィルムノイズ・ノイズ を追加(字幕のシネマ・動きのノイズと同じ仕組み)'],['v1020','カット: 範囲を切る・戻すと回転やズームが消える不具合を直した。消した所(グレーの斜線)では動画を出さない(✎修正の時は暗く出す)'],['v1019','カット: 🔄で回すと画面いっぱいに広がる(縦動画を横に向けると16:9に)。縦動画で止めた時と再生中の見え方がずれるのを直した'],['v1018','カット: ◇の右に🔄ボタン。1回タップで今の範囲の画像を90度回転(ピンチ回転と同じ仕組み)'],['v1017','タイムライン: 選んだBGM・選んだ動画の下半分(音声波形)を上下にスライド=そのクリップの音量(上=大きく)'],['v1016','字幕ページのSE: 真ん中のSE名ボタンを無くした(名前は左上の札)。決定=白い枠の中をもう一度タップ・削除=白い枠の中を長押し。波形の読み込み中・読み込みを止めた時もSEの表示が消えないように'],['v1015','BGMの窓をSE一覧と同じ見た目に(使用中が光る・📁を無くす)。BGMの設定の「曲」をタップ=曲を選ぶ窓で入れ替え(前の曲・次の曲は無し)'],['v1014','字幕ページ: ◀ SE名 ▶ が出ている間、波形を上下にスライド=そのSEの音量(上=大きく・下=小さく。カットページの音量と同じ感じ)'],['v1013','タイムラインの再生でBGMが鳴らない時の対策: 曲を再生前に読み込む・エラーが出ても他の音は止めずに、画面に理由を出す'],['v1012','字幕ページのSEを再生ヘッドの位置に入れるように。SEは動画に付くので、動画を切ったり動かしたりしても一緒に動く(切った所のSEは消える)。波形にSEの音の形・鳴り始めの線・名前の札。SEの色の所をタップ=◀ SE名 ▶(◀▶=1コマずつ動かす・SE名=決定・SE名を長押し=削除)。今までのSEも同じ仕組みに移す'],['v1011','新規の確認で「はい」を押すと、ホーム画面を閉じてカットページに移る(前は移らなかった)'],
+{const v=document.createElement('div');v.textContent='v1084';v.id='ver';v.style.cssText='position:fixed;right:6px;bottom:4px;font:10px/1 monospace;color:var(--muted);opacity:.7;pointer-events:none;z-index:99';document.body.appendChild(v)
+  /* v443: 開く度に今のバージョンを大きく出す(v796: ？の長押しでいつでも再表示) */const showBig=()=>{if(document.getElementById('verBig'))return;const s=document.createElement('div');s.id='verBig';s.textContent=v.textContent;/* v468: アプリ(箱)の中ならアプリのバージョンも */{const A=window.BakuApp;let t='';try{t=A?(A.appVer?'アプリ '+A.appVer():'アプリ ver'+A.ver()):''}catch(e){}if(t){const d=document.createElement('div');d.style.cssText='font-size:24px;text-align:center;opacity:.85';d.textContent=t;s.appendChild(d)}}/* v657: 新しい3つの版の変更を短く(版を上げる時は先頭に1行足す。smoke.py が確認) */const CHANGELOG=[['v1084','部品分け11回目: テンプレート編集ページ(画面3・約370行)を js/ptedit.js に分けた(動きは同じ)'],['v1083','部品分け10回目: ページ移動・⚙設定・容量・ホーム画面(約330行)を js/pages.js に分けた(動きは同じ)'],['v1082','部品分け9回目: 見出しテロップ(組み立て式・約250行)を js/heading.js に分けた(動きは同じ)'],['v1081','使っていない機能の削除(カット画面): 隠れていた ＜＞(1コマ移動)・▶‖▶▶・◁▷・自動字幕・書き出して字幕・残す範囲だけのタイムラインを消した'],['v1080','カット画面の↺⟳で、中間点(黄色い線)も戻せるようにした'],['v1079','部品分け8回目: カット画面(音声波形と＞＜ボタン・約400行)を js/cut.js に分けた(動きは同じ)'],['v1078','部品分け7回目: 書き出し(約980行)を js/export.js に分けた(動きは同じ)'],['v1077','部品分け6回目: BGM(曲の一覧・登録・入れ替え)を js/bgm.js に分けた(動きは同じ)'],['v1076','部品分け5回目: 字幕ページ(約4400行)を別ファイル(js/subtitle.js)へ。動きは変わりません'],['v1075','プロジェクトを開く時、押したらすぐ読み込み待ち(バイク)を出す。開き直した直後も続けて出す(固まって見えないように)'],['v1074','部品分け4回目: 共通の画面部品(確認の窓・画面下のお知らせ・読み込み待ちのアニメ)を別ファイル(js/ui.js)へ。動きは変わりません'],['v1073','部品チェックは、ダメな時(赤)だけ出すように変更'],['v1072','部品チェック(確認用): 起動して6秒後に、部品ファイルと保存データの入口がこのスマホで正しく読めるかを画面下に出します(タップで消えます)。アプリの動きは変わりません'],['v1071','保存したプロジェクトが空で開く報告を受けて、v1070(保存データの入口を別ファイルへ)を元に戻しました'],['v1070','部品分け3回目: 保存データの入口(IndexedDB の読み書き)を別ファイル(js/store.js)へ'],['v1069','部品分け2回目: 窓ガード(窓を開いたら外を暗くして触れなくする仕組み)を別ファイル(js/window-guard.js)へ。動きは変わりません'],['v1068','部品分け1回目: 書き出し用の外部部品2つ(mp4box・mp4-muxer)を別ファイル(js/lib/)へ。動きは変わりません'],['v1067','字幕ページの下の段に🗑(🎥の左): 今アクティブな字幕クリップを削除。「元に戻す」を3秒'],['v1066','字幕と字幕のつなぎ目など字幕が出ていない所でも、SEボタンでSEを入れられる'],['v1065','カット画面で戻す(スワイプ)を続けた後に更新すると、同じ動画の別の部分が複製されて入るのを直す'],['v1064','同じ動画の同じ所がタイムラインに2回ある時、後ろの所にも字幕を出す(前は字幕が3個だけで1つが出っぱなしだった)'],['v1063','タイムライン: 横画面から縦に戻すとタイムラインがずれて再生ヘッドが見えなくなっていたのを直した'],['v1062','横画面のシークバー: 再生中に3秒触らなければ隠れる。どこかを触ると出て、出ている時に▶やバーで止めたり飛ばしたりできる(隠れている時の最初のタッチは出すだけ)。カット・字幕・ナレーション・タイムライン共通'],['v1061','字幕ページ・タイムライン: 文字(字幕・CH・見出し)を「画面に今出ている絵の時間」に合わせて出す(重い時に文字が絵より先に出てずれた)。字幕ページのCH・見出しは変わった時だけ描き直して軽く'],['v1060','横画面: シークバーを触っている間は再生画面のボタン(文字)を消す。下の白い帯(ナビゲーションバー)はアプリを新しくすると横の間は隠れて、縦の時も暗い色になる'],['v1059','字幕ページのCH・見出しは、タイムラインの物をそのまま出す(タイムラインで直した見出しが字幕ページに出なかった)。横画面: 下の白い帯と上のコーナーのタブを消した'],['v1058','横画面: カット・字幕/ナレーション・タイムラインでスマホを横にすると、再生画面だけを大きく表示(下にシークバー=▶・バー・時間)。字幕/ナレーションはバーに字幕の切れ目、タイムラインはコーナーの色と名前。テンプレートの窓は右に出る。⛶ボタン・ブラウザの全画面・最初のタップで全画面・テキストテンプレート編集の全画面は廃止'],['v1057','見出し(自分で作ったテロップ): 2つ目以降のクリップも出る時のアニメーション、全てのクリップで消える時のアニメーションが効くように(1つ目のクリップの出る時だけ動いていた)'],['v1056','タイムライン: 段が2つのレーン(見出しなど)でクリップをダブルタップしても、レーンが閉じたり別のレーン(ch)がアクティブになったりせず、文字の変更の窓が開く'],['v1055','字幕テンプレートを切り替えた時、前のスタイルが新しいテンプレートに無ければ新しいテンプレートの一番上のスタイルにする(グループで切り替えるとストロークが効かなかった)。SEの◀▶は端で止まらず、SEと一緒に画面の外へ切れて消えていく(左の再生ボタンの下を通る)'],['v1054','字幕ページのSE: 長さのつまみを右端の上半分の白い長方形に(下半分の◀▶と重ならない)。選んだSEが画面の外に出たら◀▶も隠す'],['v1053','字幕ページのSE: 選んだSE(白い枠)の右端の白い丸を左右に動かすと長さが変わる(ループのSE=ループの長さ、ループでないSE=音の終わりまでの間で短く)。↺で戻せる(SEの位置・音量・削除も↺で戻るように)'],['v1052','字幕タイムライン: 今の列のクリップの隙間に再生ヘッドを動かしても、もう1つの列に切り替わらない。もう1つの列のクリップに新しく入った時だけ切り替わる'],['v1051','字幕クリップの端に再生ヘッドを寄せた時、もう1つの字幕タイムラインへ勝手に切り替わらないようにした(端の近くでは今の列のまま)'],['v1050','v1046の「アクティブな字幕クリップの範囲から再生ヘッドが出ない」をやめて元に戻した(字幕1と2が勝手に切り替わらないのはそのまま)'],['v1049','前の版で分割してからつなげた空白字幕が、伸ばしても空白が伸びない・後ろがずれないのを直した(空白の印を付け直す)'],['v1048','字幕の列(字幕タイムライン2)で空白字幕の端を動かした時も、空白の長さが変わり後ろのクリップがずれるようにした(前は波形の操作だけ)'],['v1047','文字別編集の画面では、再生画面のSEボタン(♪)もほかのボタンと同じように隠す'],['v1046','字幕クリップをアクティブにしている間は、波形や字幕の列をスワイプしても再生ヘッドがそのクリップの外へ出ない(端でブルッ)。空いた所か別のクリップをタップすると外れる。字幕1と2が同じ場所にあっても字幕2の長さを調整できる'],['v1045','空白字幕を改行で分割すると、1つ目の字幕が空白の長さいっぱいに戻って後ろの字幕と重なるのを直した'],['v1044','動画の終わり近くで＋で字幕を入れた時、動画の終わりまでの長さにする(はみ出して縮められなくならない)'],['v1043','止まっている時に再生ヘッドを動かすと、字幕が有る方の字幕タイムラインへ自動でアクティブが移る(再生中・1/2を自分で選んだ直後・両方空の時は移らない)'],['v1042','一覧の窓を共通の部品にした(まず色の窓から。見た目と操作は今まで通り)'],['v1041','字幕クリップを上下に動かしている間、移る先に「ここに入ります」の点線の見本を出す(重なる時は赤)。移した後も列の高さを変えず、移った先が分かるように'],['v1040','✂️・字幕調整のモードの時も、字幕クリップを長押しして上下に動かすと字幕タイムライン1↔2へ移る'],['v1039','字幕タイムラインのクリップを長押しして上下に動かすと、字幕タイムライン1↔2へ移る(移す先の同じ時間に字幕がある時は移さない・元に戻せる)'],['v1038','色の調整にストローク(□使う・幅・色)を追加。その色を付けた字幕はストロークも変わる'],['v1037','再生中に空白(黒)の所に入ると画面のボタンが出てしまうのを直す(動画を止めて時間だけ進めている間も再生中として隠す)'],['v1036','フィルター・エフェクトのボタンを色と同じ扱いに(タップで無し→順に・長押しで色と同じ一覧・ボタンは各3つまで・字幕テンプレートの詳細設定は1つだけ)'],['v1035','v1034の✂️長押しの変更を元に戻す(スワイプの向きは今まで通り)。動画を消した時に、削られた字幕が消えたり長く伸びて次の字幕と重なったりするのを直す(削った字幕の元の時間を付け直す・同じ列のクリップは重ねない)'],['v1034','字幕ページの✂️長押しで、指を離す瞬間に少しずれると、赤く見せていた範囲と違う所(再生ヘッドの片側だけ)が消えて、字幕が残ってずれるのを直す(離す直前に向きが変わった時は、見せていた範囲を消す)'],['v1033','再生画面のスタイルのボタンを「色」のボタンに。タップで 無し→ピンク→赤→青→黄色→緑 と回す。長押しで色の一覧(追加・削除・並べ替え・調整)。色の一覧は全部の字幕テンプレートで共通。文字別編集では選んだ文字だけ'],['v1032','字幕ページ: SEボタンの長押しの窓が空になる(SE名しか出ない)のを直す。再生ヘッドに入れたSEのループは回数で止まる(初めは5回・SEの調整の「ループ回数」で1〜20回)'],['v1031','タイムラインの見出しを長押しした窓からクリップを削除できるように修正'],['v1030','字幕ページの動画モードに1コマ削除とフレーム単位の波形を追加'],['v1029','字幕修正窓を再生画面の下に固定し、長い入力は欄内でスクロール'],['v1028','字幕編集：完了ボタンと改行モードを一列に。分割・改行・グループで空行も残せます'],['v1027','字幕の修正窓を短くし、入力欄の下に「保存して閉じる」「文字別編集」「❌」を横並びにしました'],['v1026','字幕ページの⬅️➡️: 同じ動画が何度も使われていても、今いる所から隣のクリップへ移動する'],['v1025','ホームのプロジェクトカード: サムネイル画像の長押しでも削除確認が出るように修正'],['v1024','ホームのプロジェクト長押し削除: 指を離してから確認窓を表示し、余分なタップやスクロールによる誤動作を防止'],['v1023','字幕を直して保存した時、文字数が多くても勝手に次のクリップに分けないように(分けるのは改行した所だけ。生成の文字数は自動生成の時だけ使う)'],['v1022','カットページ: ◇がある動画で回転・ズームすると、同じ動画の別の残す範囲も一緒に回ってしまうのを直す(今の範囲だけ変わる)'],['v1021','タイムラインのFXに シネマ(上下の黒帯)・フィルムノイズ・ノイズ を追加(字幕のシネマ・動きのノイズと同じ仕組み)'],['v1020','カット: 範囲を切る・戻すと回転やズームが消える不具合を直した。消した所(グレーの斜線)では動画を出さない(✎修正の時は暗く出す)'],['v1019','カット: 🔄で回すと画面いっぱいに広がる(縦動画を横に向けると16:9に)。縦動画で止めた時と再生中の見え方がずれるのを直した'],['v1018','カット: ◇の右に🔄ボタン。1回タップで今の範囲の画像を90度回転(ピンチ回転と同じ仕組み)'],['v1017','タイムライン: 選んだBGM・選んだ動画の下半分(音声波形)を上下にスライド=そのクリップの音量(上=大きく)'],['v1016','字幕ページのSE: 真ん中のSE名ボタンを無くした(名前は左上の札)。決定=白い枠の中をもう一度タップ・削除=白い枠の中を長押し。波形の読み込み中・読み込みを止めた時もSEの表示が消えないように'],['v1015','BGMの窓をSE一覧と同じ見た目に(使用中が光る・📁を無くす)。BGMの設定の「曲」をタップ=曲を選ぶ窓で入れ替え(前の曲・次の曲は無し)'],['v1014','字幕ページ: ◀ SE名 ▶ が出ている間、波形を上下にスライド=そのSEの音量(上=大きく・下=小さく。カットページの音量と同じ感じ)'],['v1013','タイムラインの再生でBGMが鳴らない時の対策: 曲を再生前に読み込む・エラーが出ても他の音は止めずに、画面に理由を出す'],['v1012','字幕ページのSEを再生ヘッドの位置に入れるように。SEは動画に付くので、動画を切ったり動かしたりしても一緒に動く(切った所のSEは消える)。波形にSEの音の形・鳴り始めの線・名前の札。SEの色の所をタップ=◀ SE名 ▶(◀▶=1コマずつ動かす・SE名=決定・SE名を長押し=削除)。今までのSEも同じ仕組みに移す'],['v1011','新規の確認で「はい」を押すと、ホーム画面を閉じてカットページに移る(前は移らなかった)'],
   ['v1010','新規ボタン: 押すと「いましてる作業は削除されます」の確認窓(はい/いいえ)。はいでカットページへ'],
   ['v1009','タイムラインで字幕が固まって次の字幕が出ないのを直す(描く字幕の選び方が2か所で違っていた)'],['v1008','タイムラインで、離れた所に行があるグループの字幕が出っぱなしになり、その間の字幕が出ないのを直す(グループは行が出ている時と短いすき間だけ)'],['v1007','タイムラインで1つの字幕が出っぱなしになり、後の字幕が出ないのを直す(端が見つからない字幕はクリップの終わりまで伸ばさない・重なった時は後の字幕を出す)'],['v1006','文字別編集で画面の「字幕」ボタン=選んだ文字だけに字幕テンプレートの見た目(スタイル・テクスチャ・フィルター・フォント)。もう使っていない「太」の残りを削除(昔の太の字幕は普通の字幕で表示)'],['v1005','字幕テンプレートの詳細設定でスタイル・枠のテンプレートを選んでいる時も、再生画面に実際の字幕で見本が出るように(別のテンプレートの字幕を表示している時も)'],['v1004','スタイルに「テンプレート」20種(金・銀・炎・ホラー・テレビ番組風・ネオンなど。グラデーション・光沢・フチ3本・光・立体)。絵から選び、1回目で光って実際の字幕で見本・2回目で決定。メイン色・サブ色・不透明度を変えられる。今までの設定は「自分で設定」の中へ'],['v1003','タイムラインの再生で、字幕ページで付けたSEが鳴ったり鳴らなかったりするのを直す(動画の切り替わりで間が空いても鳴らす・再生を始める時にSEを先に読む)'],['v1002','字幕テンプレートを切り替えた時、前のテンプレートの詳細設定で入ったSE(スタイル・テクスチャ・フィルター・エフェクトも)が残って、SEを登録していないテンプレートでも鳴るのを直す'],['v1001','BGMのレーンで🧲の目印を長押しして長さを変えた時に、曲の窓が出てしまうのを直す(長押しの後に指を動かしたら曲の窓は出さない)'],['v1000','タイムラインの🧲: 目印(←↔→)と長押しスライド・再生ヘッドの引っ付きは、アクティブなレーンだけに戻した(CHを選んでいるのに動画クリップが動いていたのを直す)。伸ばす・縮める途中はほかのレーンのクリップの端に引っ付いて縦線'],['v999','タイムラインの🧲: 引っ付く先はタイムラインに見えているクリップの端だけ(カットページの切れ目・字幕ページの字幕には引っ付かない)。引っ付いた所に黄色い縦線。🧲ボタンは「選」を無くしてオン/オフだけ'],['v998','タイムラインの目印(←↔→)を長押しスライドして長さを変える時も🧲で引っ付く。字幕ページの⬅️➡️は、今の再生ヘッドがタイムラインのどのクリップにあるかで前・次を決める'],['v997','文字別編集の間は、波形をその字幕±1秒だけ表示し、再生もその中だけ(次へ行かない)。再生ヘッドを合わせてSEボタン=そこにSE(1つの字幕に1つまで)'],
 ['v996','文字別編集で文字を選んでいる時: スタイル・テクスチャ・フィルターのボタンは選んだ文字だけに効く(一覧の上から順に・最後はなし)。SEボタンは再生ヘッドの所から鳴る。効かないボタンは消える'],
@@ -5918,377 +5919,7 @@ $('newp').onclick=async()=>{
   try{window.goPage&&window.goPage('カット')}catch(e){}
 };
 /* ===== テンプレート編集ページ(画面3) — 保存先: Artifactのデータベース templates/point ===== */
-let tdb=null,ED=null,edDirty=false,ptBackArm=false,ptAnimTok=0,ptSample='';
-const PT_DOC='templates/point';
-function ptCache(){try{localStorage.setItem('ptTpl',JSON.stringify(PT))}catch(e){}try{window.subTLDirty&&window.subTLDirty()}catch(e){}/* v231: タイムラインの字幕も描き直す */}
-function ptApply(d){
-  PT=ptMerge(d);ptCache();
-  fontFor(items.map(o=>o.text).join('')).then(()=>{if(!$('s2').hidden)renderPreview()});
-  if(!$('s3').hidden&&!edDirty){ED=ptClone(PT);ptSync();ptDraw()}
-}
-(async()=>{
-  try{tdb=window.claude&&await window.claude.use('db')}catch(e){tdb=null}
-  if(!tdb)return;
-  try{tdb.doc(PT_DOC).onSnapshot(sn=>{if(sn.exists){const d=sn.data();if(d&&d.settings)ptApply(d.settings)}},()=>{})}catch(e){}
-})();
-
-const ptText=()=>{if(ptSample)return ptSample;
-  if(ptTab==='sub'&&/^sub[sh]$/.test(subSel))return (ED&&ED[subSel].text)||'テキスト';
-  if(ptTab==='sub')return (selItem&&selItem.lane===3&&selItem.text)||((items.find(o=>o.lane===3&&o.text)||{}).text)||'ここに字幕が出ます';
-  if(ptTab==='big')return (selItem&&selItem.lane===4&&selItem.style===bigSel&&selItem.text)||((items.find(o=>o.lane===4&&o.style===bigSel&&o.text)||{}).text)||'サンプル';
-  return (selItem&&selItem.lane===2&&selItem.text)||((items.find(o=>o.lane===2&&o.text&&!o.sample)||{}).text)||'サンプルテキスト'};
-const ptLine=(g,a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
-function ptCenterNow(){const c=$('ec'),g=c.getContext('2d');return chCenter(g,c.width,c.height,Math.min(c.height,c.width*9/16),ED)}
-function ptDraw(since,until,cv,clean,chT){
-  chT=chT||0;
-  const c=cv||$('ec'),g=c.getContext('2d'),W=c.width,H=c.height;
-  g.fillStyle='#000';g.fillRect(0,0,W,H);
-  let ok=false;
-  if(window.tsStudioEditing&&window.tsEditorFrame){try{g.drawImage(window.tsEditorFrame,0,0,W,H);ok=true}catch(e){}}
-  try{if(!ok){const vw=sv.videoWidth,vh=sv.videoHeight;if(vw&&vh&&sv.readyState>=2){const k=Math.min(W/vw,H/vh);g.drawImage(sv,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);ok=true}}}catch(e){}
-  if(!window.tsStudioEditing&&ptTab==='sub'&&/^sub[sh]$/.test(subSel)){g.fillStyle='#000';g.fillRect(0,0,W,H);ok=true}
-  if(!ok){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#33425c');gr.addColorStop(.62,'#b9805a');gr.addColorStop(1,'#231f1c');g.fillStyle=gr;g.fillRect(0,0,W,H)}
-  /* v484: 英語字幕タブ = 日本語字幕(見本)と、その下に英語字幕を設定どおりに描く */
-  if(ptTab==='en'){const fs=H*.07,jy=H*.72;g.save();g.font=PFONT(fs,'gothic');g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=fs*.22;g.strokeStyle='#000';g.fillStyle='#fff';
-    g.strokeText('今回は太平洋フェリーに乗ります',W/2,jy);g.fillText('今回は太平洋フェリーに乗ります',W/2,jy);g.restore();
-    if(window.enDraw)window.enDraw(g,W,H,'This time, we\'re taking the Taiheiyo Ferry.',{cx:W/2,yb:jy+fs*.55});return}
-  const u=Math.min(H,W*9/16);
-  const chTab0=ptTab==='ch',ptab=ptTab==='point',stab=ptTab==='sub',btab=ptTab==='big',cS=chTab0?since:99,cU=chTab0?until:99,pS=ptab?since:99,pU=ptab?until:99,cT=chTab0?(since==null||since>=90?20:since):chT+20;
-  const sTx=ptText(),pTx=ptab?sTx:((items.find(o=>o.lane===2&&o.text&&!o.sample)||{}).text||'サンプルテキスト');
-  const others=()=>{if(chTab0||!noCH)chDraw(g,W,H,u,CHANNEL,cT,ED,cS,cU);
-    if(ptab||!stab&&!btab)telopPoint(g,W,H,u,pTx,ED,pS,pU);
-    if(stab)subtitle(g,W,H,u,sTx,since,until,ED[subSel]);
-    if(btab)styledText(g,W,H,u,sTx,ED.big[bigSel],!!BIG[bigSel].v,since,until)};
-  if(clean){others();return}
-  // 目安の線(書き出しには入りません)
-  g.save();g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;g.setLineDash([6,6]);
-  [1/3,2/3].forEach(f=>{ptLine(g,W*f,0,W*f,H);ptLine(g,0,H*f,W,H*f)});
-  g.strokeStyle='rgba(255,255,255,.16)';g.strokeRect(W*.05,H*.05,W*.9,H*.9);g.restore();
-  // ほかのテロップ(薄く表示)
-  const chTab=ptTab==='ch';
-  if(!stab){g.save();g.globalAlpha=.45;subtitle(g,W,H,u,'字幕はここに出ます',99,99,ED.sub);g.restore()}
-  if(stab||btab){g.save();g.globalAlpha=.4;if(chTab0||!noCH)chDraw(g,W,H,u,CHANNEL,cT,ED,99,99);g.restore();
-    if(stab)subtitle(g,W,H,u,sTx,since,until,ED[subSel]);else styledText(g,W,H,u,sTx,ED.big[bigSel],!!BIG[bigSel].v,since,until)}
-  else others();
-  {const so=stObj(),a=so?[so.x,so.y]:chTab&&chSt(ED)!=='telop'?chCenter(g,W,H,u,ED):[ED.x,ED.y];
-   g.save();g.fillStyle='#ff8a4c';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(W*a[0],H*a[1],7,0,Math.PI*2);g.fill();g.stroke();g.restore();}
-}
-
-const COL_TX=[['#ffffff','白'],['#f3ead7','象牙'],['#e3c37a','金'],['#cfe3f5','水色']];
-const PT_GROUPS=[
-  {id:'text',t:'テキスト',rows:[
-    {k:'_sample',t:'txt',l:'試し文字',ph:'プレビューだけに使う文字'},
-    {k:'label',t:'txt',l:'英字',ph:'POINT'},
-    {k:'font',t:'seg',l:'フォント',o:[['gothic','ゴシック'],['serif','明朝'],['shippori','しっぽり'],['lanove','ラノベPOP'],['yusei','マジック手書き'],['klee','教科書体'],['utage','しょかきうたげ'],['horror','ホラー'],['tsukkomi','ツッコミ']]},
-    {k:'color',t:'seg',l:'文字色',sw:1,o:COL_TX},
-    {t:'sub',l:'ストローク(フチ)'},
-    {k:'stW',t:'rng',l:'太さ',min:0,max:20,st:.5,f:v=>v==0?'なし':v},
-    {k:'stColor',t:'seg',l:'色',sw:1,o:[['#000000','黒'],['#ffffff','白'],['#1b2a4a','紺'],['#6b4420','茶']]},
-    {t:'sub',l:'シャドウ'},
-    {k:'shColor',t:'color',l:'シャドウの色'},
-    {k:'shOp',t:'rng',l:'濃さ',min:0,max:100,st:1,f:v=>v+'%'},
-    {k:'shBlur',t:'rng',l:'ぼかし',min:0,max:60,st:1,f:v=>v},
-    {k:'shDist',t:'rng',l:'距離',min:0,max:30,st:.5,f:v=>v},
-    {t:'sub',l:'枠'},
-    {k:'frame',t:'seg',l:'種類',o:[['none','なし'],['box','四角'],['round','角丸'],['band','帯'],['grad','グラデ'],['outline','線枠'],['bracket','カギ']]},
-    {k:'fColor',t:'seg',l:'色',sw:1,o:[['#000000','黒'],['#ffffff','白'],['#14213d','紺']]},
-    {k:'fOp',t:'rng',l:'不透明度',min:0,max:100,st:1,f:v=>v+'%'},
-    {k:'fPad',t:'rng',l:'余白',min:0,max:120,st:1,f:v=>v}
-  ]},
-  {id:'tf',t:'変形',rows:[
-    {k:'scale',t:'rng',l:'全体の大きさ',min:.3,max:3,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'align',t:'seg',l:'揃え',o:[['left','左'],['center','中央'],['right','右']]},
-    {k:'x',t:'rng',l:'横位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'y',t:'rng',l:'縦位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'size',t:'rng',l:'文字サイズ',min:16,max:160,st:1,f:v=>v},
-    {k:'lsize',t:'rng',l:'英字サイズ',min:8,max:80,st:1,f:v=>v},
-    {k:'line',t:'rng',l:'線の太さ',min:.5,max:10,st:.5,f:v=>v},
-    {k:'ext',t:'rng',l:'線の長さ',min:0,max:600,st:2,f:v=>'+'+v}
-  ]},
-  {id:'anim',t:'アニメーション',rows:[
-    {k:'anim',t:'seg',l:'出る動き',o:[['line','線が伸びる'],['fade','フェード'],['none','なし']]},
-    {k:'dur',t:'rng',l:'出る時間',min:.2,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'},
-    {k:'animOut',t:'seg',l:'消える動き',o:[['line','線が縮む'],['fade','フェード'],['none','なし']]},
-    {k:'durOut',t:'rng',l:'消える時間',min:.2,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'}
-  ]},
-  {id:'chText',tab:'ch',t:'テキスト',rows:[
-    {k:'chT1',t:'txt',l:'英字',ph:'JUNKRAFT'},
-    {k:'chT3',t:'txt',l:'英字2(看板)',ph:"KINKIN'S"},
-    {k:'chT2',t:'txt',l:'日本語',ph:'きんきんの我楽苦多部屋'},
-    {k:'chInk',t:'seg',l:'文字色(バンダナ)',sw:1,o:[['#ffffff','白'],['#f3ead7','象牙'],['#e3c37a','金']]},
-    {k:'chAccent',t:'seg',l:'英字2の色(看板)',sw:1,o:[['#8e2b17','赤'],['#151515','黒'],['#1e3a5f','紺'],['#2f4a2a','緑']]},
-    {k:'chBand',t:'seg',l:'帯の色(バンダナ)',sw:1,o:[['#111111','黒'],['#8e2b17','赤'],['#1e3a5f','紺'],['#3a3a3a','灰']]},
-    {k:'chPlate',t:'seg',l:'板の色(看板)',sw:1,o:[['#ece2c8','生成り'],['#d9d4c7','灰白'],['#c9a34a','真鍮'],['#f4f1ea','白']]},
-    {t:'sub',l:'シャドウ'},
-    {k:'chShOp',t:'rng',l:'濃さ',min:0,max:100,st:1,f:v=>v+'%'},
-    {k:'chShBlur',t:'rng',l:'ぼかし',min:0,max:60,st:1,f:v=>v},
-    {k:'chShDist',t:'rng',l:'距離',min:0,max:30,st:.5,f:v=>v}
-  ]},
-  /* v225: 我楽苦多ロゴの文字ごとの位置・大きさ・角度(4種共通) */
-  {id:'gkTf',tab:'ch',gk:1,t:'我楽苦多の文字',rows:[
-    {t:'sub',l:'きんきん'},
-    {k:'gkKx',t:'rng',l:'横',min:-300,max:300,st:1,f:v=>v},
-    {k:'gkKy',t:'rng',l:'縦',min:-200,max:200,st:1,f:v=>v},
-    {k:'gkKs',t:'rng',l:'大きさ',min:.3,max:2.5,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'gkKr',t:'rng',l:'角度',min:-180,max:180,st:1,f:v=>v+'°'},
-    {t:'sub',l:'の'},
-    {k:'gkNx',t:'rng',l:'横',min:-300,max:300,st:1,f:v=>v},
-    {k:'gkNy',t:'rng',l:'縦',min:-200,max:200,st:1,f:v=>v},
-    {k:'gkNs',t:'rng',l:'大きさ',min:.3,max:2.5,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'gkNr',t:'rng',l:'角度',min:-180,max:180,st:1,f:v=>v+'°'},
-    {t:'sub',l:'我楽苦多'},
-    {k:'gkMx',t:'rng',l:'横',min:-300,max:300,st:1,f:v=>v},
-    {k:'gkMy',t:'rng',l:'縦',min:-200,max:200,st:1,f:v=>v},
-    {k:'gkMs',t:'rng',l:'大きさ',min:.3,max:2.5,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'gkMr',t:'rng',l:'角度',min:-180,max:180,st:1,f:v=>v+'°'},
-    {t:'sub',l:'部屋'},
-    {k:'gkBx',t:'rng',l:'横',min:-300,max:300,st:1,f:v=>v},
-    {k:'gkBy',t:'rng',l:'縦',min:-200,max:200,st:1,f:v=>v},
-    {k:'gkBs',t:'rng',l:'大きさ',min:.3,max:2.5,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'gkBr',t:'rng',l:'角度',min:-180,max:180,st:1,f:v=>v+'°'},
-  ]},
-  {id:'chTf',tab:'ch',t:'変形',rows:[
-    {k:'chPos',t:'seg',l:'角に寄せる',o:[['tl','左上'],['tr','右上'],['bl','左下'],['br','右下']]},
-    {k:'chX',t:'rng',l:'横位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'chY',t:'rng',l:'縦位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'chSize',t:'rng',l:'大きさ',min:.3,max:2.5,st:.01,f:v=>Math.round(v*100)+'%'},
-    {k:'chOp',t:'rng',l:'不透明度',min:10,max:100,st:1,f:v=>v+'%'}
-  ]},
-  {id:'chAnim',tab:'ch',t:'アニメーション',rows:[
-    {k:'chAnim',t:'seg',l:'出る動き',o:[['fade','フェード'],['pop','ポン'],['slide','スライド'],['none','なし']]},
-    {k:'chDur',t:'rng',l:'出る時間',min:.2,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'},
-    {k:'chAnimOut',t:'seg',l:'消える動き',o:[['fade','フェード'],['pop','ポン'],['slide','スライド'],['none','なし']]},
-    {k:'chDurOut',t:'rng',l:'消える時間',min:.2,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'},
-    {t:'sub',l:'瞬き(1回→2秒後に2回 で1セット)'},
-    {k:'chBlink',t:'seg',l:'瞬き',o:[['1','あり'],['0','なし']]},
-    {k:'chBlinkEvery',t:'rng',l:'セットの間隔',min:1,max:30,st:.5,f:v=>(+v).toFixed(1)+'秒'},
-    {t:'sub',l:'目がキラッと光る'},
-    {k:'chGlow',t:'seg',l:'光る',o:[['1','あり'],['0','なし']]},
-    {k:'chGlowEvery',t:'rng',l:'光る間隔',min:2,max:60,st:1,f:v=>v+'秒'},
-    {k:'chGlowColor',t:'seg',l:'光の色',sw:1,o:[['#ffcf6b','金'],['#ffffff','白'],['#ff5a2a','赤橙'],['#7fd4ff','水色']]}
-  ]}
-];
-let ptTab='point',bigSel='setsumei_tate',subSel='sub';
-function stObj(){return !ED?null:ptTab==='sub'?ED[subSel]:ptTab==='big'?ED.big[bigSel]:null}
-function edGet(k){if(k.startsWith('S.')){const o=stObj();return o?o[k.slice(2)]:undefined}return ED[k]}
-function edSet(k,v){if(k.startsWith('S.')){const o=stObj();if(o)o[k.slice(2)]=v;return}ED[k]=v}
-const ST_GROUPS=tab=>[
-  {id:tab+'Text',tab,t:'テキスト',rows:[
-    {k:'_sample',t:'txt',l:'試し文字',ph:'プレビューだけに使う文字'},
-    ...(tab==='sub'?[{k:'S.vert',t:'seg',l:'向き',o:[['0','横'],['1','縦']]}]:[]),
-    {k:'S.font',t:'seg',l:'フォント',o:[['gothic','ゴシック'],['serif','明朝'],['shippori','しっぽり'],['lanove','ラノベPOP'],['yusei','マジック手書き'],['klee','教科書体'],['utage','しょかきうたげ'],['horror','ホラー'],['tsukkomi','ツッコミ']]},
-    {k:'S.color',t:'seg',l:'文字色',sw:1,o:[['#ffffff','白'],['#ffe14a','黄'],['#f3ead7','象牙'],['#cfe3f5','水色']]},
-    {t:'sub',l:'ストローク(フチ)'},
-    {k:'S.stW',t:'rng',l:'太さ',min:0,max:30,st:.5,f:v=>v==0?'なし':v},
-    {k:'S.stColor',t:'seg',l:'色',sw:1,o:[['#000000','黒'],['#ffffff','白'],['#1b2a6b','紺'],['#6b4420','茶']]},
-    {t:'sub',l:'外側のフチ(ずらし)'},
-    {k:'S.st2W',t:'rng',l:'太さ',min:0,max:40,st:.5,f:v=>v==0?'なし':v},
-    {k:'S.st2Color',t:'seg',l:'色',sw:1,o:[['#ff4f9a','ピンク'],['#000000','黒'],['#ffffff','白'],['#2c5fd8','青']]},
-    {t:'sub',l:'シャドウ'},
-    {k:'S.shColor',t:'color',l:'シャドウの色'},
-    {k:'S.shOp',t:'rng',l:'濃さ',min:0,max:100,st:1,f:v=>v+'%'},
-    {k:'S.shBlur',t:'rng',l:'ぼかし',min:0,max:60,st:1,f:v=>v},
-    {k:'S.shDist',t:'rng',l:'距離',min:0,max:30,st:.5,f:v=>v},
-    {t:'sub',l:'枠'},
-    {k:'S.frame',t:'seg',l:'種類',o:[['none','なし'],['panel','パネル'],['box','四角'],['round','角丸'],['band','帯']]},
-    {k:'S.fColor',t:'seg',l:'色',sw:1,o:[['#0e162c','紺'],['#000000','黒'],['#ffffff','白'],['#8e2b17','赤']]},
-    {k:'S.fOp',t:'rng',l:'不透明度',min:0,max:100,st:1,f:v=>v+'%'},
-    {k:'S.fPad',t:'rng',l:'余白',min:0,max:120,st:1,f:v=>v}
-  ]},
-  {id:tab+'Tf',tab,t:'変形',rows:[
-    {k:'S.size',t:'rng',l:'文字サイズ',min:16,max:240,st:1,f:v=>v},
-    {k:'S.x',t:'rng',l:'横位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'S.y',t:'rng',l:'縦位置',min:0,max:1,st:.001,f:v=>(v*100).toFixed(1)+'%'},
-    {k:'S.rot',t:'rng',l:'傾き',min:-30,max:30,st:.5,f:v=>v+'°'}
-  ]},
-  {id:tab+'Anim',tab,t:'アニメーション',rows:[
-    {k:'S.anim',t:'seg',l:'出る動き',o:[['fade','フェード'],['pop','ポン'],['slide','スライド'],['none','なし']]},
-    {k:'S.dur',t:'rng',l:'出る時間',min:.1,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'},
-    {k:'S.animOut',t:'seg',l:'消える動き',o:[['fade','フェード'],['pop','ポン'],['slide','スライド'],['none','なし']]},
-    {k:'S.durOut',t:'rng',l:'消える時間',min:.1,max:3,st:.1,f:v=>(+v).toFixed(1)+'秒'}
-  ]}];
-PT_GROUPS.push(...ST_GROUPS('sub'),...ST_GROUPS('big'));
-// 特殊機能はチェック時だけ詳細設定を開く。既存の値は変更しない。
-
-function ptTabApply(){
-  document.querySelectorAll('#s3tpl button[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===ptTab)));
-  $('subSt').hidden=ptTab!=='sub';document.querySelectorAll('#ecCtl [data-bl]').forEach(x=>x.hidden=!/^sub[sh]$/.test(subSel));$('subSt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===subSel)));
-  document.querySelectorAll('#ecCtl .grp').forEach(w=>{w.hidden=w.dataset.tab!==ptTab||(!!w.dataset.gk&&!(ED&&isGK(chSt(ED))))});
-  {const sel=$('ptDes'),op=ptTab==='ch'?[['bandana','バンダナ'],['plate','看板'],['garakuta','我楽苦多 黒'],['gk3d','我楽苦多 白立体']]:ptTab==='big'?Object.keys(STN).map(k=>[k,STN[k]]):ptTab==='sub'?[[subSel,{sub:'ナレーション',subm:'きんきん',subf:'マリ'}[subSel]||'字幕']]:[['point','ポイント']];
-    const cur=ptTab==='ch'?(ED?chSt(ED):'bandana'):ptTab==='big'?bigSel:op[0][0];
-    sel.innerHTML='';op.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)});sel.value=cur;sel.disabled=op.length<2}
-  $('bigSt').hidden=ptTab!=='big';$('bigSt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===bigSel)));
-  /* v484: 英語タブは英語字幕の設定(すぐ反映・保存はいらない) */{const en=ptTab==='en',bar=$('ecw').querySelector('.ecbar');if(bar)bar.hidden=en;$('ptSave').parentNode.hidden=en;
-    if(en&&!$('enGrp')&&window.enBox){const w=document.createElement('div');w.className='grp';w.id='enGrp';w.dataset.tab='en';w.appendChild(window.enBox());$('ecCtl').appendChild(w)}
-    if($('enGrp'))$('enGrp').hidden=!en}
-  if(ED){ptSync();ptDraw()}}
-window.ptDrawEn=()=>{if(ptTab==='en'&&!$('s3').hidden)ptDraw()};
-let PT_ROWS=PT_GROUPS.flatMap(g=>g.rows).filter(r=>r.k);
-let ptOpenG={gkTf:true,text:true,tf:true,anim:false,chText:false,chTf:true,chAnim:true,subText:true,subTf:true,subAnim:false,bigText:true,bigTf:true,bigAnim:false};
-/* v367: 大項目はアコーディオン(開くたびに全部閉じた状態・開くのは1つだけ) */Object.keys(ptOpenG).forEach(k=>ptOpenG[k]=false);const ptPaints=[];
-function ptRow(r){
-  const row=document.createElement('div');
-  if(r.t==='sub'){row.className='csub';row.textContent=r.l;return row}if(r.bl)row.dataset.bl='1';
-  row.className='crow'+(r.t==='txt'?' txt':r.t==='seg'?' sg':' rg');
-  const lb=document.createElement('span');lb.textContent=r.l;row.appendChild(lb);
-  if(r.t==='color'){const i=document.createElement('input');i.type='color';i.dataset.k=r.k;i.value='#000000';i.setAttribute('aria-label',r.l);i.oninput=()=>{edSet(r.k,i.value);ptDirty();ptDraw()};row.appendChild(i)}
-  else if(r.t==='txt'){const i=document.createElement('input');i.type='text';i.placeholder=r.ph;i.maxLength=r.k==='label'?20:40;i.dataset.k=r.k;
-    i.oninput=()=>{if(r.k==='_sample'){ptSample=i.value}else{edSet(r.k,i.value);ptDirty()}
-      fontFor(ptText()+(ED.chT2||'')+(ED.chT1||'')+(ED.chT3||'')).then(()=>ptDraw())};row.appendChild(i)}
-  else if(r.t==='seg'){const sg=document.createElement('div');sg.className='segb';sg.style.gridTemplateColumns='repeat('+Math.min(4,r.o.length)+',1fr)';
-    r.o.forEach(([v,t])=>{const b=document.createElement('button');b.dataset.k=r.k;b.dataset.v=v;
-      if(r.sw){b.className='sw';const i=document.createElement('i');i.style.background=v;b.appendChild(i)}
-      b.appendChild(document.createTextNode(t));if(/^(S\.)?font$/.test(r.k)&&PFAM[v])b.style.fontFamily=PFAM[v];
-      b.onclick=()=>{edSet(r.k,v);if(r.k==='chPos'){ED.chX=null;ED.chY=null}if(r.k==='align')ED.x=v==='center'?.5:v==='right'?.94:.06;ptDirty();ptSync();if(/^(S\.)?font$/.test(r.k)){fontFor(ptText()).then(()=>ptDraw());if(document.fonts)document.fonts.load(PFONT(40,v),(ptText()||'')+'あア字').then(()=>ptDraw(),()=>{})}ptDraw();if(/^(S\.)?anim(Out)?$/.test(r.k))ptPlay()};sg.appendChild(b)});
-    row.appendChild(sg)}
-  else{const i=document.createElement('input');i.type='range';i.min=r.min;i.max=r.max;i.step=r.st;i.dataset.k=r.k;i.setAttribute('aria-label',r.l);
-    const o=document.createElement('output');lb.appendChild(o);
-    const set=v=>{if(r.k==='chX'||r.k==='chY'){const q=ptCenterNow();if(ED.chX==null)ED.chX=q[0];if(ED.chY==null)ED.chY=q[1]}v=Math.min(r.max,Math.max(r.min,Math.round(v/r.st)*r.st));v=+v.toFixed(4);edSet(r.k,v);i.value=v;o.textContent=r.f(v);ptDirty();ptDraw()};
-    i.oninput=()=>set(+i.value);
-    const mk=(t,d)=>{const b=document.createElement('button');b.type='button';b.className='nb';b.textContent=t;b.setAttribute('aria-label',r.l+(d<0?'を減らす':'を増やす'));
-      let tm=null,iv=null;const stop=()=>{clearTimeout(tm);clearInterval(iv);tm=iv=null};
-      b.addEventListener('pointerdown',e=>{e.preventDefault();stop();set(ptVal(r.k)+d*r.st);tm=setTimeout(()=>{iv=setInterval(()=>set(ptVal(r.k)+d*r.st),70)},400)});
-      ['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,stop));
-      b.onclick=e=>{if(e.detail===0)set(ptVal(r.k)+d*r.st)};b.oncontextmenu=e=>e.preventDefault();return b};
-    row.appendChild(mk('−',-1));row.appendChild(i);row.appendChild(mk('＋',1))}
-  return row;
-}
-function ptBuild(){
-  const box=$('ecCtl');box.innerHTML='';
-  PT_GROUPS.forEach(gp=>{
-    const w=document.createElement('div');w.className='grp';w.dataset.tab=gp.tab||'point';if(gp.gk)w.dataset.gk='1';
-    const h=document.createElement('button');h.className='gh';h.type='button';
-    const body=document.createElement('div');body.className='gb';
-    const paint=()=>{const o=!!ptOpenG[gp.id];h.innerHTML='';const a=document.createElement('span');a.textContent=gp.t;const b=document.createElement('span');b.className='gi';b.textContent=o?'▾':'▸';h.append(a,b);h.setAttribute('aria-expanded',String(o));body.hidden=!o};
-    h.onclick=()=>{const o=!ptOpenG[gp.id];Object.keys(ptOpenG).forEach(k=>ptOpenG[k]=false);ptOpenG[gp.id]=o;ptPaints.forEach(f=>f())};ptPaints.push(paint);
-    gp.rows.forEach(r=>body.appendChild(ptRow(r)));
-    w.append(h,body);box.appendChild(w);paint()});
-  ptSubNar(box);
-  ptSpecial(box);
-  ptTabApply();
-}
-/* v471: 字幕・ナレーションの設定(動画の種類ごと。保存先はタイムラインテンプレート TLT.ty[種類].sub/.nar)。字幕タブの一番下 */
-let ptSnTy=null;
-function ptSubNar(box){ptOpenG.subNar=ptOpenG.subNar||false;
-  const w=document.createElement('div');w.className='grp';w.dataset.tab='sub';w.id='ptSubNar';
-  const h=document.createElement('button');h.className='gh';h.type='button';const body=document.createElement('div');body.className='gb';
-  const save=()=>{tltStore(TLT);fill()};
-  const fill=()=>{body.innerHTML='';if(!TLT)tltLoad();if(!TLT)return;if(!TLT.order.includes(ptSnTy))ptSnTy=tpl&&TLT.order.includes(tpl)?tpl:TLT.order[0];const t=TLT.ty[ptSnTy];if(!t)return;
-    const row=(l,...c)=>{const r=document.createElement('div');r.className='crow sg';const s=document.createElement('span');s.textContent=l;r.appendChild(s);c.forEach(x=>r.appendChild(x));body.appendChild(r);return r};
-    const btn=(tx,f,on)=>{const b=document.createElement('button');b.type='button';b.textContent=tx;if(on!=null)b.setAttribute('aria-pressed',String(on));b.onclick=f;return b};
-    {const g=document.createElement('div');g.className='segb';g.style.gridTemplateColumns='repeat('+Math.min(4,TLT.order.length)+',1fr)';TLT.order.forEach(k=>g.appendChild(btn(TLT.ty[k].n,()=>{ptSnTy=k;fill()},k===ptSnTy)));row('動画の種類',g)}
-    {const g=document.createElement('div');g.className='segb';g.style.gridTemplateColumns='repeat(2,1fr)';g.appendChild(btn('今の設定を覚える',()=>{t.sub.pt=JSON.parse(JSON.stringify(PT));save()},!!t.sub.pt));g.appendChild(btn(t.sub.pt?'外す(いつもの)':'いつもの',()=>{t.sub.pt=null;save()},!t.sub.pt));row('字幕の見た目',g)}
-    const rng=(l,o,k,mn,mx,st,f)=>{const r=document.createElement('div');r.className='crow rg';const lb=document.createElement('span');lb.textContent=l;const out=document.createElement('output');lb.appendChild(out);
-      const i=document.createElement('input');i.type='range';i.min=mn;i.max=mx;i.step=st;i.value=o[k];i.setAttribute('aria-label',l);out.textContent=f(+o[k]);
-      const set=v=>{v=+Math.min(mx,Math.max(mn,Math.round(v/st)*st)).toFixed(4);i.value=v;o[k]=v;out.textContent=f(v);tltStore(TLT)};
-      const nb=(tx,d)=>{const b=document.createElement('button');b.type='button';b.className='nb';b.textContent=tx;b.setAttribute('aria-label',l+(d<0?'を減らす':'を増やす'));b.onclick=()=>set(+i.value+d*st);return b};
-      i.oninput=()=>{out.textContent=f(+i.value)};i.onchange=()=>set(+i.value);r.append(lb,nb('−',-1),i,nb('＋',1));body.appendChild(r)};
-    /* v747: 1行の最大文字数は字幕テンプレートの「文字数・改行」へ移した */rng('ナレーションの速さ',t.nar,'sp',0.10,0.30,0.01,v=>v.toFixed(2)+'秒/字');rng('ナレーション中のBGM',t.nar,'duck',0,90,5,v=>v?v+'%下げる':'下げない')
-
-  };
-  const paint=()=>{const o=!!ptOpenG.subNar;h.innerHTML='';const a=document.createElement('span');a.textContent='字幕・ナレーション(動画の種類ごと)';const b=document.createElement('span');b.className='gi';b.textContent=o?'▾':'▸';h.append(a,b);h.setAttribute('aria-expanded',String(o));body.hidden=!o;if(o)fill()};
-  h.onclick=()=>{const o=!ptOpenG.subNar;Object.keys(ptOpenG).forEach(k=>ptOpenG[k]=false);ptOpenG.subNar=o;ptPaints.forEach(f=>f())};ptPaints.push(paint);
-  w.append(h,body);box.appendChild(w);paint()}
-// 字幕・ナレーションの次に独立した「特殊機能」タブを表示する。
-function ptSpecial(box){
-  const w=document.createElement('div');w.className='grp';w.dataset.tab='sub';w.id='ptSpecial';
-  const h=document.createElement('button');h.type='button';h.className='gh';
-  const body=document.createElement('div');body.className='gb';
-  const fill=()=>{body.innerHTML='';
-    // 字幕・ナレーションの直下に表示。チェック時のみ詳細を開く。
-    {const section=document.createElement('div');section.style.cssText='padding:12px 0;border-top:1px solid #41444d;margin-top:12px';
-      const head=document.createElement('label');head.style.cssText='display:flex;align-items:center;gap:10px;font-weight:600';
-      const check=document.createElement('input');check.type='checkbox';check.checked=!!window.tsBlankPanelOn;
-      head.append(check,document.createTextNode('空白入りのクリップを追加'));section.appendChild(head);
-      const detail=document.createElement('div');detail.style.cssText='display:flex;flex-direction:column;gap:12px;margin-top:12px';detail.hidden=!check.checked;
-      check.onchange=()=>{window.tsBlankPanelOn=check.checked;detail.hidden=!check.checked};
-      const durLabel=document.createElement('label');durLabel.textContent='クリップの時間 ';const dur=document.createElement('input');dur.type='number';dur.min='0.2';dur.max='60';dur.step='0.1';dur.value='2';dur.style.cssText='width:85px;margin-left:8px';durLabel.append(dur,document.createTextNode(' 秒'));detail.appendChild(durLabel);
-      const colorLabel=document.createElement('label');colorLabel.textContent='空白の色 ';const color=document.createElement('input');color.type='color';color.value='#000000';color.style.marginLeft='8px';colorLabel.appendChild(color);detail.appendChild(colorLabel);
-      const textLabel=document.createElement('label');textLabel.textContent='表示する文字';const tx=document.createElement('textarea');tx.rows=2;tx.placeholder='空白クリップに表示する文字';tx.style.width='100%';textLabel.appendChild(tx);detail.appendChild(textLabel);
-      /* v520: 追加ボタンは置かず、この欄の中だけで見た目を確認する(プロジェクトや保存データには触れない。tsAddBlankClipは残す) */
-      const dr=window.tsBlankDraft=window.tsBlankDraft||{dur:'2',bg:'#000000',text:''};dur.value=dr.dur;color.value=dr.bg;tx.value=dr.text;
-      const pv=document.createElement('div');pv.id='tsBlankPv';pv.setAttribute('aria-label','空白クリップのプレビュー');pv.style.cssText='aspect-ratio:16/9;width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box;border:1px solid #41444d;border-radius:6px;color:#fff;font-weight:700;font-size:18px;white-space:pre-wrap;overflow:hidden;text-shadow:0 0 3px #000,0 0 3px #000';
-      const upd=()=>{dr.dur=dur.value;dr.bg=/^#[0-9a-f]{6}$/i.test(color.value)?color.value:'#000000';dr.text=tx.value;pv.style.background=dr.bg;pv.textContent=dr.text.trim()?dr.text:'サンプルテキスト'};
-      dur.oninput=upd;color.oninput=upd;color.onchange=upd;tx.oninput=upd;upd();
-      detail.append(pv);section.appendChild(detail);body.appendChild(section)}
-  };
-  const paint=()=>{const o=!!ptOpenG.special;h.innerHTML='';const a=document.createElement('span');a.textContent='特殊機能';const b=document.createElement('span');b.className='gi';b.textContent=o?'▾':'▸';h.append(a,b);h.setAttribute('aria-expanded',String(o));body.hidden=!o;if(o)fill()};
-  h.onclick=()=>{const o=!ptOpenG.special;Object.keys(ptOpenG).forEach(k=>ptOpenG[k]=false);ptOpenG.special=o;ptPaints.forEach(f=>f())};
-  ptPaints.push(paint);w.append(h,body);box.appendChild(w);paint();
-}
-function ptVal(k){if((k==='chX'||k==='chY')&&ED[k]==null){const q=ptCenterNow();return k==='chX'?q[0]:q[1]}return +edGet(k)||0}
-function ptSync(){
-  $('ecCtl').querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,r=PT_ROWS.find(x=>x.k===k);
-    if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(edGet(k)===el.dataset.v));
-    else if(el.type==='color'){el.value=/^#[0-9a-f]{6}$/i.test(edGet(k)||'')?edGet(k):'#000000'}
-    else if(el.type==='range'){const v=ptVal(k);el.value=v;el.closest('.crow').querySelector('output').textContent=r.f(v)}
-    else if(k==='_sample')el.value=ptSample;
-    else el.value=edGet(k)||''});
-}
-function ptDirty(){edDirty=true;$('ptSave').textContent='保存';$('ptMsg').textContent='';$('ptMsg').className='msg'}
-function chSwitch(st){if(!ED||st===ED.chStyle)return;ED.chs=ED.chs||{};ED.chs[ED.chStyle]=chPick(ED);Object.assign(ED,ED.chs[st]||{});ED.chStyle=st;ptDirty();ptTabApply()}
-$('ptDes').addEventListener('change',e=>{const v=e.target.value;ptAnimTok++;ptSample='';
-  if(ptTab==='ch')chSwitch(v);else if(ptTab==='big'){bigSel=v;ptTabApply();fontFor(ptText()).then(()=>ptDraw())}});
-window.tsStudioPaint=()=>ptDraw();
-window.tsStudioSavedLogo=()=>chSt(PT);
-window.ptOpen=()=>ptOpen();function ptOpen(){
-  pausePreview();closeEd();$('pvSec').classList.remove('full');
-  ED=ptClone(PT);edDirty=false;ptBackArm=false;ptSample='';if(selItem&&selItem.lane===4&&BIG[selItem.style])bigSel=selItem.style;
-  if(selItem&&selItem.lane===3&&selItem.bold&&BIG[selItem.bstyle])bigSel=selItem.bstyle;
-  const c=$('ec');c.width=pc.width||960;c.height=pc.height||540;
-  /* v367: テンプレート編集は独立したページ。開いていた画面(カット/タイムライン/字幕)を全部隠し、戻る時にそこへ戻る */
-  ptFrom=['s1','s2','s4'].find(k=>!$(k).hidden)||'s2';['s1','s2','s4'].forEach(k=>$(k).hidden=true);$('s3').hidden=false;scrollTo(0,0);
-  Object.keys(ptOpenG).forEach(k=>ptOpenG[k]=false);ptPaints.forEach(f=>f());
-  $('s3back').textContent='← 戻る';$('ptSave').textContent='保存';$('ptMsg').textContent='';
-  ptSync();fontFor(ptText()).then(()=>ptDraw());ptDraw();
-}
-let ptFrom='s2';
-function ptClose(){ptAnimTok++;$('s3').hidden=true;if(window.tsStudioReturn){window.tsStudioReturn=false;window.tsStudioExit&&window.tsStudioExit();scrollTo(0,0);return}if(ptFrom==='s4'||ptFrom==='s1'){$(ptFrom).hidden=false;scrollTo(0,0);/* v487: 戻った時に今の設定で描き直す */try{window.enRedraw&&enRedraw()}catch(e){}return}$('s2').hidden=false;renderTimeline();scrollTo(0,0)}
-ptBuild();
-$('s3tpl').addEventListener('click',e=>{const su=e.target.closest('#subSt button');if(su){ptTab='sub';subSel=su.dataset.u;ptSample='';ptAnimTok++;ptTabApply();fontFor(ptText()).then(()=>ptDraw());return}const sb=e.target.closest('#bigSt button');if(sb){bigSel=sb.dataset.s;ptSample='';ptAnimTok++;ptTabApply();fontFor(ptText()).then(()=>ptDraw());return}const b=e.target.closest('button[data-tab]');if(!b)return;ptTab=b.dataset.tab;ptSample='';ptAnimTok++;ptTabApply();fontFor(ptText()).then(()=>ptDraw())});
-$('tplEdBtn').onclick=ptOpen;
-$('s3back').onclick=()=>{
-  if(edDirty&&!ptBackArm){ptBackArm=true;$('s3back').textContent='保存せず戻る?';setTimeout(()=>{ptBackArm=false;if(!$('s3').hidden)$('s3back').textContent='← 戻る'},4000);return}
-  ptClose()};
-$('ptReset').onclick=()=>{const m=$('ptMsg');m.textContent='今は機能しません';m.className='msg err'};
-// 出る→表示→消える を再生(loop=trueで繰り返し)
-function ptRun(c,clean,loop){
-  const tok=++ptAnimTok,t0=performance.now();
-  const tick=()=>{if(tok!==ptAnimTok||$('s3').hidden)return;
-    const L=10,gap=.7,el=(performance.now()-t0)/1000;let s=el;
-    if(loop)s=s%(L+gap);
-    if(!loop&&el>L+.3){ptDraw(undefined,undefined,c,clean);return}
-    ptDraw(s,L-s,c,clean,el);requestAnimationFrame(tick)};tick()}
-function ptPlay(){ptRun($('ec'),false,false)}
-$('ptPlay').onclick=ptPlay;
-$('ptSave').onclick=async()=>{
-  const b=$('ptSave'),m=$('ptMsg');
-  PT=ptMerge(ED);ptCache();edDirty=false;
-  if(PT.chStyle&&PT.chStyle!=='telop'&&noCH){noCH=false}
-  /* v368: アプリ版は共有データベースが無いのが普通なので、エラー表示にしない */if(!tdb){m.textContent='保存しました';m.className='msg ok';b.textContent='保存済み';return}
-  b.disabled=true;b.textContent='保存中…';
-  try{await tdb.doc(PT_DOC).set({settings:Object.assign({},PT),updatedAt:new Date().toISOString()});
-    m.textContent='保存しました(ほかの端末にも反映されます)';m.className='msg ok';b.textContent='保存済み'}
-  catch(e){m.textContent='データベースに保存できませんでした。この端末には保存済みです';m.className='msg err';b.textContent='保存'}
-  finally{b.disabled=false}
-};
-// プレビューを指でなぞって位置を動かす。v255: 2本指=大きさ(スマホでも受け付けるよう touch-action:none)
-{
-  const c=$('ec');let st=null,pz=null;const P=new Map();c.style.touchAction='none';
-  const szK=()=>{const so=stObj();return so?{o:so,k:'size',mn:16,mx:240,r:1}:ptTab==='ch'?{o:ED,k:'chSize',mn:.3,mx:2.5,r:100}:{o:ED,k:'scale',mn:.3,mx:3,r:100}};
-  const dist=()=>{const[a,b]=[...P.values()];return Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))};
-  c.addEventListener('pointerdown',e=>{if(!ED)return;try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});ptAnimTok++;
-    if(P.size===2){st=null;const z=szK(),v=+z.o[z.k];pz={z,v0:isFinite(v)&&v>0?v:(z.k==='size'?60:1),d0:dist()};return}
-    if(P.size>2)return;
-    const r=c.getBoundingClientRect(),ch=ptTab==='ch',so=stObj(),q=so?[so.x,so.y]:ch?ptCenterNow():[ED.x,ED.y];st={ch,so,px:e.clientX,py:e.clientY,x:q[0],y:q[1],w:r.width,h:r.height}});
-  c.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pz){if(P.size<2)return;const z=pz.z;let v=pz.v0*dist()/pz.d0;v=Math.max(z.mn,Math.min(z.mx,v));z.o[z.k]=Math.round(v*z.r)/z.r;ptDirty();ptSync();ptDraw();return}
-    if(!st)return;
-    let x=clamp01(st.x+(e.clientX-st.px)/st.w),y=clamp01(st.y+(e.clientY-st.py)/st.h);
-    if(Math.abs(x-.5)<.012)x=.5;
-    if(st.so){st.so.x=Math.round(x*1000)/1000;st.so.y=Math.round(y*1000)/1000}else if(st.ch){ED.chX=Math.round(x*1000)/1000;ED.chY=Math.round(y*1000)/1000}else{ED.x=Math.round(x*200)/200;ED.y=Math.round(y*200)/200}ptDirty();ptSync();ptDraw()});
-  const end=e=>{P.delete(e.pointerId);if(pz){if(!P.size)pz=null;return}st=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
-}
+/* v1084: ここにあったテンプレート編集ページ(画面3・文字の見た目の編集)は js/ptedit.js へ */_ptEdit.$run();
 
 /* ===== v95: 種類の選択・下部ボタン・削除/空白・字幕入力 ===== */
 /* cdlg(確認の窓)は js/ui.js(v1074) */
@@ -6311,9 +5942,9 @@ async function tSave(ty,name,id){
 }
 /* v325: 登録した名前の一覧だけサーバー(db)にも覚えておき、アプリ内のデータが消えた時に気づけるようにする */
 const TL_DOC='cuttpl/list';let tRemote=null;
-(function tWatch(n){if(!tdb){if(n<40)setTimeout(()=>tWatch(n+1),500);return}
-  try{tdb.doc(TL_DOC).onSnapshot(sn=>{tRemote=sn.exists&&sn.data()&&Array.isArray(sn.data().list)?sn.data().list:[]},()=>{})}catch(e){}})(0);
-async function tRemoteSet(fn){if(!tdb)return;try{const L=fn((tRemote||[]).slice());tRemote=L;await tdb.doc(TL_DOC).set({list:L,updatedAt:new Date().toISOString()})}catch(e){}}
+(function tWatch(n){if(!_ptEdit.tdb){if(n<40)setTimeout(()=>tWatch(n+1),500);return}
+  try{_ptEdit.tdb.doc(TL_DOC).onSnapshot(sn=>{tRemote=sn.exists&&sn.data()&&Array.isArray(sn.data().list)?sn.data().list:[]},()=>{})}catch(e){}})(0);
+async function tRemoteSet(fn){if(!_ptEdit.tdb)return;try{const L=fn((tRemote||[]).slice());tRemote=L;await _ptEdit.tdb.doc(TL_DOC).set({list:L,updatedAt:new Date().toISOString()})}catch(e){}}
 const tRemoteAdd=m=>tRemoteSet(L=>L.filter(x=>!(x.ty===m.ty&&x.id===m.id)).concat([{id:m.id,ty:m.ty,name:m.name,at:m.at}]));
 const tRemoteDel=(ty,id)=>tRemoteSet(L=>L.filter(x=>!(x.ty===ty&&x.id===id)));
 /* v324: 登録・上書きの後にスマホ(ダウンロード)へ保存するか聞く */
