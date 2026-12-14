@@ -1179,7 +1179,7 @@ body.stPosOn #t_pv,body.stPosOn #t_pv2{filter:brightness(.3)}body:has(#t_pop.stT
   </div>
 </div>
 <div class="pop" id="pop" hidden></div>
-<script src="js/window-guard.js?v1069"></script><script src="js/ui.js?v1074"></script><script src="js/drag.js?v1101"></script><script src="js/theme.js?v1100"></script><script src="js/spd.js?v1099"></script><script src="js/scissors.js?v1098"></script><script src="js/swap.js?v1097"></script><script src="js/multi.js?v1096"></script><script src="js/snap.js?v1095"></script><script src="js/sb.js?v1094"></script><script src="js/lanes.js?v1093"></script><script src="js/fx.js?v1092"></script><script src="js/ins.js?v1091"></script><script src="js/frame.js?v1090"></script><script src="js/draw.js?v1089"></script><script src="js/ptedit.js?v1088"></script><script src="js/pages.js?v1083"></script><script src="js/heading.js?v1082"></script><script src="js/cut.js?v1081"></script><script src="js/export.js?v1078"></script><script src="js/bgm.js?v1077"></script><!-- v1074: 共通の画面部品 --><!-- v897: 窓ガード(v1069 で js/window-guard.js へ) -->
+<script src="js/window-guard.js?v1069"></script><script src="js/ui.js?v1074"></script><script src="js/ed.js?v1102"></script><script src="js/drag.js?v1101"></script><script src="js/theme.js?v1100"></script><script src="js/spd.js?v1099"></script><script src="js/scissors.js?v1098"></script><script src="js/swap.js?v1097"></script><script src="js/multi.js?v1096"></script><script src="js/snap.js?v1095"></script><script src="js/sb.js?v1094"></script><script src="js/lanes.js?v1093"></script><script src="js/fx.js?v1092"></script><script src="js/ins.js?v1091"></script><script src="js/frame.js?v1090"></script><script src="js/draw.js?v1089"></script><script src="js/ptedit.js?v1088"></script><script src="js/pages.js?v1083"></script><script src="js/heading.js?v1082"></script><script src="js/cut.js?v1081"></script><script src="js/export.js?v1078"></script><script src="js/bgm.js?v1077"></script><!-- v1074: 共通の画面部品 --><!-- v897: 窓ガード(v1069 で js/window-guard.js へ) -->
 
 <script>
 /* v311: 画面全体のピンチ拡大・ダブルタップ拡大はしない(どのページも)。波形などの部品の拡大縮小はそれぞれで動く */
@@ -1190,6 +1190,7 @@ document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:
 (function(){
 const $=id=>document.getElementById(id);
 /* v1074: 共通の画面部品(確認の窓 cdlg・お知らせ flashSel・読み込み待ち ldO)は js/ui.js。ここで受け取る(関数の巻き上げと同じく、本体のどこからでも使える) */const {cdlg,flashSel,ldO}=window.BKUI;
+/* v1102: 入力シート(字幕の文字を入れる所・入力済み欄・スタイル選び・OK/削除)は js/ed.js(window.BKEd)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _ed=window.BKEd({get $(){return $},get actLane(){return actLane},set actLane(v){actLane=v},get bgmDlg(){return bgmDlg},get boldView(){return boldView},set boldView(v){boldView=v},get bounds(){return bounds},get buzz(){return buzz},get cAt(){return cAt},get cIdx(){return cIdx},get cR(){return cR},set cR(v){cR=v},get cleanEmptySubs(){return cleanEmptySubs},get cloneItems(){return cloneItems},get corners(){return corners},set corners(v){corners=v},get curGrp(){return curGrp},set curGrp(v){curGrp=v},get cview(){return cview},set cview(v){cview=v},get dbl(){return dbl},get ed(){return ed},get editPushed(){return editPushed},set editPushed(v){editPushed=v},get editSnap(){return editSnap},set editSnap(v){editSnap=v},get flashSel(){return flashSel},get followPlayhead(){return followPlayhead},get fontFor(){return fontFor},get fxIns(){return fxIns},get gt(){return gt},set gt(v){gt=v},get hdItemIns(){return hdItemIns},get hdOf(){return hdOf},get itemId(){return itemId},set itemId(v){itemId=v},get items(){return items},set items(v){items=v},get laneName(){return laneName},get markEdit(){return markEdit},get nextGrp(){return nextGrp},get pausePreview(){return pausePreview},get pushHist(){return pushHist},get renderLanes(){return renderLanes},get renderPreview(){return renderPreview},get sbItemIns(){return sbItemIns},get seekGlobal(){return seekGlobal},get selItem(){return selItem},set selItem(v){selItem=v},get subAct(){return subAct},set subAct(v){subAct=v},get subEnter(){return subEnter},get subNew(){return subNew},set subNew(v){subNew=v},get subRate(){return subRate},set subRate(v){subRate=v},get subWarn(){return subWarn},set subWarn(v){subWarn=v},get tailPad(){return tailPad},set tailPad(v){tailPad=v},get total(){return total},get tx(){return tx},get vv(){return vv}}),{STN,closeEd,confirmNew,drawEdList,edList,okAct,openEd,openSubNew,subActive}=_ed;
 /* v1101: クリップをつかんで動かす・長さを変える(bindDrag・隣に当たった時 nbHit・上下スライドで音量 tlVol)は js/drag.js(window.BKDrag)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _drag=window.BKDrag({get $(){return $},get MINLEN(){return MINLEN},get actLane(){return actLane},set actLane(v){actLane=v},get bW(){return bW},get bgmDlg(){return bgmDlg},get bgmTapT(){return bgmTapT},get bgmText(){return bgmText},get bgmV(){return bgmV},get blkEl(){return blkEl},set blkEl(v){blkEl=v},get blkLong(){return blkLong},get blkMenu(){return blkMenu},get bounds(){return bounds},get buzz(){return buzz},get dbl(){return dbl},get dragBusy(){return dragBusy},set dragBusy(v){dragBusy=v},get flashSel(){return flashSel},get fxC(){return fxC},get fxIns(){return fxIns},get hdLaneMenu(){return hdLaneMenu},get itemIns(){return itemIns},get items(){return items},set items(v){items=v},get lnRows(){return lnRows},get mirEl(){return mirEl},set mirEl(v){mirEl=v},get multiBlockDown(){return multiBlockDown},get multiMode(){return multiMode},set multiMode(v){multiMode=v},get ovClip(){return ovClip},get panGuard(){return panGuard},set panGuard(v){panGuard=v},get pinchUsed(){return pinchUsed},set pinchUsed(v){pinchUsed=v},get pinching(){return pinching},set pinching(v){pinching=v},get pps(){return pps},set pps(v){pps=v},get pushHist(){return pushHist},get renderLanes(){return renderLanes},get renderPreview(){return renderPreview},get roLane(){return roLane},get rowsOf(){return rowsOf},get sbItemIns(){return sbItemIns},get seekGlobal(){return seekGlobal},get segA(){return segA},get segHist(){return segHist},get selItem(){return selItem},set selItem(v){selItem=v},get selVid(){return selVid},set selVid(v){selVid=v},get snapEdge(){return snapEdge},get snapHitK(){return snapHitK},set snapHitK(v){snapHitK=v},get snapLine(){return snapLine},get snapMove(){return snapMove}}),{bindDrag,nbHit,tlVolSet,tlVolStart}=_drag;
 /* v1100: アプリの色の調整(themeGet・themeApply・themeSet)は js/theme.js(window.BKTheme)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _theme=window.BKTheme({}),{THEME_C,themeGet,themeHex,themeSet}=_theme;
 /* v1099: 速度を入れる(setSpd)と速度の操作部品(spdUI)は js/spd.js(window.BKSpd)。ここで受け取る。_M=部品に渡す本体の名前(いつも今の値) */const _spd=window.BKSpd({get $(){return $},get cloneItems(){return cloneItems},get cornerRebase(){return cornerRebase},get cornerSync(){return cornerSync},get corners(){return corners},set corners(v){corners=v},get cumAt(){return cumAt},get flashSel(){return flashSel},get gt(){return gt},set gt(v){gt=v},get itemCn(){return itemCn},get items(){return items},set items(v){items=v},get locate(){return locate},get renderLanes(){return renderLanes},get renderPreview(){return renderPreview},get renderSegs(){return renderSegs},set renderSegs(v){renderSegs=v},get resetOut(){return resetOut},get seekGlobal(){return seekGlobal},get segD(){return segD},get segHist(){return segHist},get segU(){return segU},set segU(v){segU=v},get segs(){return segs},set segs(v){segs=v},get spdOf(){return spdOf}}),{setSpd,spdUI}=_spd;
@@ -3114,197 +3115,10 @@ function addItem(lane,t){
 /* 入力シート */
 const ed=$('ed'),tx=$('edTx'),vv=window.visualViewport;
 let subNew=false;
-$('sM').parentNode.style.display='none';
-const edList=document.createElement('div');edList.style.cssText='display:none;padding:0 0 6px';tx.before(edList);
-const rateBox=()=>{let r=$('rateBox');if(!r){r=document.createElement('div');r.id='rateBox';r.style.cssText='display:none;align-items:center;gap:4px;flex:1;min-width:0;justify-content:flex-end';$('edT').after(r)}return r};
-function drawEdList(){
-  cleanEmptySubs();
-  edList.innerHTML='';const rb=rateBox();rb.innerHTML='';
-  const isSub=!ed.hidden&&(subNew||(selItem&&(selItem.lane===3||selItem.fromSub)));
-  {const bb=$('subBold');if(bb){const a=subActive();bb.textContent=a&&a.bold?'字幕に戻す':'太字にする';bb.disabled=!a}}document.body.classList.toggle('subedit',isSub);
-  {const sb=$('subBtns');if(sb)sb.style.display=isSub?'flex':'none';$('edOk').style.display=isSub?'none':''}
-  if(!isSub){edList.style.display='none';rb.style.display='none';tx.rows=2;return}
-  edList.style.display='block';rb.style.display='flex';tx.rows=1;
-  const lab=document.createElement('span');lab.textContent='秒/字';lab.style.cssText='font-size:11px;color:var(--muted)';
-  const m=document.createElement('button'),val=document.createElement('b'),p=document.createElement('button');
-  m.textContent='−';p.textContent='＋';val.textContent=subRate.toFixed(2);val.style.cssText='min-width:38px;text-align:center;font-size:14px';
-  [m,p].forEach(b=>b.style.cssText='min-width:40px;min-height:36px;padding:0');
-  m.onclick=()=>{subRate=Math.max(0.05,Math.round((subRate-0.01)*100)/100);drawEdList()};
-  p.onclick=()=>{subRate=Math.min(1,Math.round((subRate+0.01)*100)/100);drawEdList()};
-  [m,p].forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
-  rb.append(lab,m,val,p);
-  const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:4px';
-  const gid=subNew?curGrp:(selItem&&selItem.grp)||0;
-  items.filter(o=>(o.lane===3||o.fromSub)&&(!boldView||o.bold)&&(gid?o.grp===gid:o===selItem)).sort((a,b)=>a.start-b.start).forEach(o=>{
-    const r=document.createElement('div');r.textContent=o.text||'　';
-    r.style.cssText='flex:none;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'+(o.bold?';background:#e0a80d;color:#111;border-color:#b38300;font-weight:700':'')+((o===selItem||(subNew&&o===subAct))?';border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)':'');
-    bindEntry(r,o);box.appendChild(r);
-  });
-  edList.appendChild(box);
-  fitEdScr();
-  {const sw=$('edScr');if(sw){if(subNew)requestAnimationFrame(()=>{sw.scrollTop=sw.scrollHeight});
-    else{const cr=box.querySelector('[style*="box-shadow"]');if(cr)sw.scrollTop=Math.max(0,cr.offsetTop-sw.offsetTop-(sw.clientHeight-cr.offsetHeight)/2)}}}
-  placeEd();
-}
-function fitEdScr(){const sw=$('edScr');if(!sw)return;
-  sw.style.maxHeight='';return;
-  const vh=(window.visualViewport&&visualViewport.height)||innerHeight,top=sw.getBoundingClientRect().top-((window.visualViewport&&visualViewport.offsetTop)||0);
-  sw.style.maxHeight=Math.max(120,Math.floor(vh-top-10))+'px'}
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{fitEdScr();const sw=$('edScr');if(sw&&subNew)sw.scrollTop=sw.scrollHeight});
 let subAct=null;
-/* 入力済み欄: タップ=アクティブにするだけ / ダブルタップ=編集 / 長タップ=削除 */
-function bindEntry(r,o){
-  r.style.touchAction='pan-y';r.style.webkitUserSelect='none';r.style.userSelect='none';r.oncontextmenu=e=>e.preventDefault();
-  r.addEventListener('pointerdown',e=>{const id=e.pointerId,sx=e.clientX,sy=e.clientY;let fired=false,dead=false;
-    const tm=setTimeout(()=>{fired=true;buzz();r.style.opacity='.6'},450);
-    const fin=()=>{clearTimeout(tm);r.style.opacity='';removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',cc,true)};
-    const mv=ev=>{if(ev.pointerId===id&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){dead=true;fin()}};
-    const cc=ev=>{if(ev.pointerId===id){dead=true;fin()}};
-    const up=ev=>{if(ev.pointerId!==id)return;fin();if(dead)return;ev.preventDefault();
-      if(fired)return;
-      if(dbl(o,sx)){openEd(o);return}
-      if(boldView){openEd(o);return}
-      if(!subNew)openSubNew();subAct=o;drawEdList()};
-    addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',cc,true)});
-}
-function subActive(){
-  if(selItem&&(selItem.lane===3||selItem.fromSub))return selItem;
-  if(subNew&&subAct&&items.includes(subAct))return subAct;
-  if(!subNew||!curGrp)return null;
-  const g=items.filter(o=>(o.lane===3||o.fromSub)&&o.grp===curGrp).sort((a,b)=>a.start-b.start);return g[g.length-1]||null}
 let subWarn=null;/* v544: 空白を足す警告は廃止(未使用) */
-function openSubNew(fresh){
-  if(fresh){curGrp=nextGrp();subWarn=null;subAct=null}
-  boldView=false;
-  pausePreview();subNew=true;selItem=null;actLane=3;
-  $('edT').textContent=laneName(3);$('edT').hidden=false;$('edStBtn').hidden=true;$('edSt').hidden=true;$('edDel').hidden=true;$('edSp').hidden=true;
-  tx.removeAttribute('maxlength');tx.value='';
-  ed.hidden=false;drawEdList();placeEd();renderLanes();tx.focus();
-}
-function confirmNew(){
-  let v=tx.value.replace(/\n/g,'').trim();
-  if(!v){closeEd();return}
-  const ch=[...v];let rest='';if(ch.length>18){rest=ch.slice(18).join('');v=ch.slice(0,18).join('')}
-  const all=total(),len=Math.max(1,[...v].length*subRate);
-  const same=items.filter(o=>(o.lane===3||o.fromSub)).sort((a,b)=>a.start-b.start);
-  const gaps=[];let cur=0;same.forEach(o=>{if(o.start>cur+1e-6)gaps.push([cur,o.start]);cur=Math.max(cur,o.end)});if(all>cur+1e-6)gaps.push([cur,all]);
-  let t=-1,e=0;const tp0=tailPad;
-  {const gm=same.filter(o=>o.grp&&o.grp===curGrp);
-    if(gm.length){const ge=Math.max(...gm.map(o=>o.end)),nx=same.find(o=>o.start>=ge-1e-6),lim=nx?nx.start:all;
-      if(lim-ge>=len-1e-6){t=ge;e=ge+len}
-      else if(!nx){t=ge;e=ge+len}
-      else curGrp=nextGrp()}}
-  if(t<0)for(const [a,b] of gaps){const s=Math.max(a,gt);if(b-s>=len-1e-6){t=s;e=s+len;break}}
-  if(t<0){t=Math.max(cur,gt>cur?gt:cur);e=t+len}
-  let kk=-1;
-  if(corners.length&&cR){const k0=cview&&cIdx(cview)>=0?cIdx(cview):cAt(gt);kk=cAt(t);
-    if(k0>=0&&kk!==k0){kk=k0;const r0=cR[k0];tailPad=tp0;
-      t=same.reduce((m,o)=>o.start<r0.b-1e-6&&o.end>m?Math.max(m,o.end):m,Math.max(gt,r0.a));e=t+len;
-      if(curGrp&&same.some(o=>o.grp===curGrp&&cAt(o.start)!==k0))curGrp=nextGrp()}}
-  /* v544: 字幕が動画の終わり(コーナーの終わり)をはみ出す時、勝手に空白を足して長くするのはやめた。入る所までで切る。入る所が無ければ入れない */
-  {const r=corners.length&&cR&&kk>=0?cR[kk]:null,lim=r?r.b:all;
-    if(e>lim+0.01){e=lim;if(e-t<0.3){flashSel('ここには入りません（動画の最後です）');return}}}
-  pushHist();
-  if(!curGrp)curGrp=nextGrp();
-  items.push({id:itemId++,lane:3,start:t,end:e,text:v,sample:false,style:'',tag:'',auto:true,grp:curGrp,cn:kk>=0?corners[kk].id:null});
-  actLane=3;tx.value=rest;renderLanes();drawEdList();
-  seekGlobal(Math.max(0,Math.min(e,total())-0.01));tx.focus();
-}
-function okAct(){
-  if(subNew){confirmNew();return}
-  if(selItem&&selItem.fromSub){const v=tx.value.replace(/\n/g,'').trim();if(!v){closeEd();return}
-    selItem.text=v;if(selItem.grp)curGrp=selItem.grp;renderLanes();renderPreview();openSubNew();return}
-  if(boldView&&selItem&&selItem.lane===3){const v=tx.value.replace(/\n/g,'').trim();if(v)selItem.text=v;renderLanes();renderPreview();closeEd();return}
-  if(selItem&&selItem.lane===3){
-    const it=selItem,v=tx.value.replace(/\n/g,'').trim();
-    if(!v){closeEd();return}
-    if(it.auto){let want=it.start+Math.max(1,[...v].length*subRate);
-      /* v544: コーナー(動画)の終わりをはみ出す時も、勝手に空白は足さない。入る所までで切る */
-      if(corners.length&&cR){const k=cAt(it.start),r=k>=0?cR[k]:null;if(r&&want>r.b+0.01)want=Math.max(it.start+0.3,r.b)}
-      const[,hi]=bounds(it);it.end=Math.min(hi,want)}
-    it.text=v;it.full=false;if(it.grp)curGrp=it.grp;renderLanes();renderPreview();openSubNew();return;
-  }
-  closeEd();
-}
-function placeEd(){}
-{
-  let sx=0,sy=0;
-  const sync=()=>{
-    const on=!ed.hidden,was=document.body.classList.contains('editing');
-    if(on===was)return;
-    if(on){sx=$('scr').scrollLeft;sy=window.scrollY;$('pvSec').classList.remove('full');
-      document.body.classList.add('editing');window.scrollTo(0,0);/* v897: 入力シートの間は再生画面だけ触れる(外のタップでは閉じない=入力を消さない) */window.gdHole&&gdHole(ed,{holes:()=>[$('pvSec')]})}
-    else{document.body.classList.remove('editing');$('scr').scrollLeft=sx;window.scrollTo(0,sy);followPlayhead()}
-  };
-  new MutationObserver(sync).observe(ed,{attributes:true,attributeFilter:['hidden']});
-}
-if(vv){vv.addEventListener('resize',placeEd);vv.addEventListener('scroll',placeEd)}
-tx.addEventListener('focus',()=>{[80,250,500,900].forEach(t=>setTimeout(()=>{placeEd()},t))});
-function openEd(it){
-  if(it.lane===2&&it.hd&&hdOf(it)){hdItemIns(it);return}/* v846 */
-  if(it.lane===10){sbItemIns(it);return}
-  if(it.lane===11){fxIns(it);return}
-  if(it.lane===6){bgmDlg(it);return}
-  if(it.lane===5){pausePreview();selItem=it;actLane=5;ed.hidden=true;$('s2').style.paddingBottom='';renderLanes();seekGlobal(gt>=it.start&&gt<it.end?gt:it.start+0.01);return}
-  pausePreview();selItem=it;actLane=it.lane;editSnap=cloneItems();editPushed=false;
-  
-  if(it.sample){it.text='';it.sample=false}
-  $('edT').textContent=laneName(it.lane);
-  {const sty=it.lane===4||(boldView&&it.bold);$('edStBtn').hidden=!sty;$('edT').hidden=sty}$('edSt').hidden=true;syncStyleUI();
-  subNew=false;$('edDel').hidden=false;$('edSp').hidden=false;
-  if(it.lane===3)curGrp=it.grp||0;
-  tx.removeAttribute('maxlength');
-  tx.value=it.text;
-  ed.hidden=false;drawEdList();placeEd();renderLanes();
-  seekGlobal(gt>=it.start&&gt<it.end?gt:it.start+0.01);
-  tx.focus();
-}
-function closeEd(){subNew=false;subAct=null;boldView=false;$('edSt').hidden=true;edList.style.display='none';$('edDel').hidden=false;$('edSp').hidden=false;ed.hidden=true;$('s2').style.paddingBottom='';tx.blur();if(!$('s2').hidden)renderLanes()}
-tx.addEventListener('input',()=>{
-  if(subNew){if(tx.value.includes('\n')){const v=tx.value,q=v.indexOf('\n');subEnter(v.replace(/\n/g,''),q)}return}
-  const it=selItem;if(!it)return;
-  if(it.lane===3&&tx.value.includes('\n')){const v=tx.value,q=v.indexOf('\n');subEnter(v.replace(/\n/g,''),q);return}
-  let v=tx.value;
-  if(it.lane!==4)v=v.replace(/\n/g,'');
-  if(v!==tx.value)tx.value=v;
-  markEdit();it.text=v;renderLanes();renderPreview();
-  fontFor(v).then(renderPreview);
-});
-const dbg=()=>{};
-tx.addEventListener('beforeinput',e=>{dbg('bi:'+e.inputType);
-  if((e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')&&(subNew||(selItem&&selItem.lane===3))){e.preventDefault();subEnter(tx.value,tx.selectionStart)}});
-tx.addEventListener('keyup',e=>{dbg('ku:'+e.key+'/'+e.keyCode)});
-tx.addEventListener('keydown',e=>{dbg('kd:'+e.key+'/'+e.keyCode+(e.isComposing?'/c':''));if(e.keyCode===13&&e.key!=='Enter'&&(subNew||(selItem&&selItem.lane===3))){e.preventDefault();subEnter(tx.value,tx.selectionStart);return}
-  if(e.key==='Enter'&&!e.isComposing&&(subNew||(selItem&&selItem.lane===3))){e.preventDefault();subEnter(tx.value,tx.selectionStart);return}
-  if(e.key==='Enter'&&selItem&&selItem.lane!==4){e.preventDefault();tx.blur()}});
-const STN={setsumei_tate:'説明 縦',setsumei_yoko:'説明 横',dai_tate:'大縦',dai_yoko:'大横',pop_tate:'ラノベポップ縦',pop_yoko:'ラノベポップ横'};
 let boldView=false;
-const stKey=it=>it&&it.lane===3&&it.bold?'bstyle':'style';
-function syncStyleUI(){
-  const st=(selItem&&selItem[stKey(selItem)])||'setsumei_yoko';
-  $('edStBtn').textContent=(STN[st]||'')+(($('edSt').hidden)?' ▾':' ▴');
-  [...$('edSt').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st));
-}
-['edStBtn','edSt'].forEach(id=>$(id).addEventListener('mousedown',e=>e.preventDefault()));
-$('edStBtn').addEventListener('click',()=>{
-  if(!selItem||!(selItem.lane===4||(selItem.lane===3&&selItem.bold)))return;
-  const open=$('edSt').hidden;
-  if(open)$('edSt').style.top=(tx.offsetTop-6)+'px';
-  $('edSt').hidden=!open;syncStyleUI();
-  try{tx.focus({preventScroll:true})}catch(e){}
-});
-/* 1回タップ=アクティブ(プレビューに反映)、アクティブな項目をもう一度タップ=確定して閉じる */
-$('edSt').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||!selItem)return;
-  const st=b.dataset.s;
-  const k=stKey(selItem);
-  if(selItem[k]===st){$('edSt').hidden=true}
-  else{markEdit();selItem[k]=st;renderPreview()}
-  syncStyleUI();
-  try{tx.focus({preventScroll:true})}catch(x){}
-});
-$('edOk').onclick=okAct;
-$('edDel').onclick=()=>{if(!selItem)return;pushHist();items=items.filter(o=>o!==selItem);selItem=null;closeEd();renderLanes();renderPreview()};
+/* v1102: ここにあった入力シート(字幕の文字を入れる所・入力済み欄・スタイル選び・OK/削除)は js/ed.js へ */_ed.$run();
 function bounds(it){
   let[lo,hi]=cnLim(it);
   items.forEach(o=>{if(o===it||o.lane!==it.lane||(o.row||0)!==(it.row||0))return;
@@ -3845,8 +3659,8 @@ async function addNarration(file){
  document.addEventListener('touchend',e=>{const t=document.activeElement;if(!ok(t)||t._imeOK||!(e.target===t||(t.contains&&t.contains(e.target))))return;setTimeout(()=>{if(document.activeElement===t&&!t._imeOK)re(t)},60)},true);
  document.addEventListener('keydown',e=>{const t=e.target;if(e.keyCode!==229||!ok(t))return;const k0=Date.now();setTimeout(()=>{if(document.activeElement===t&&!t._imeRe&&!((t._imeAny||0)>=k0))re(t)},350)},true);
  window.__imeRe=t=>re(t||document.activeElement)}
-{const v=document.createElement('div');v.textContent='v1101';v.id='ver';v.style.cssText='position:fixed;right:6px;bottom:4px;font:10px/1 monospace;color:var(--muted);opacity:.7;pointer-events:none;z-index:99';document.body.appendChild(v)
-  /* v443: 開く度に今のバージョンを大きく出す(v796: ？の長押しでいつでも再表示) */const showBig=()=>{if(document.getElementById('verBig'))return;const s=document.createElement('div');s.id='verBig';s.textContent=v.textContent;/* v468: アプリ(箱)の中ならアプリのバージョンも */{const A=window.BakuApp;let t='';try{t=A?(A.appVer?'アプリ '+A.appVer():'アプリ ver'+A.ver()):''}catch(e){}if(t){const d=document.createElement('div');d.style.cssText='font-size:24px;text-align:center;opacity:.85';d.textContent=t;s.appendChild(d)}}/* v657: 新しい3つの版の変更を短く(版を上げる時は先頭に1行足す。smoke.py が確認) */const CHANGELOG=[['v1101','部品分け24回目: クリップをつかんで動かす所(約60行)を js/drag.js に分けた(動きは同じ)'],['v1100','部品分け23回目: アプリの色の調整(約7行)を js/theme.js に分けた(動きは同じ)'],['v1099','部品分け22回目: 速度を入れる所(約20行)を js/spd.js に分けた(動きは同じ)'],['v1098','部品分け21回目: ✂の切る・消す(約60行)を js/scissors.js に分けた(動きは同じ)'],['v1097','部品分け20回目: 入れ替え(約110行)を js/swap.js に分けた(動きは同じ)'],['v1096','部品分け19回目: 複数選択(約80行)を js/multi.js に分けた(動きは同じ)'],['v1095','部品分け18回目: クリップを動かす時に引っ付く所(約20行)を js/snap.js に分けた(動きは同じ)'],['v1094','部品分け17回目: 速度表記(約30行)を js/sb.js に分けた(動きは同じ)'],['v1093','部品分け16回目: タイムラインのレーンの描き方(約175行)を js/lanes.js に分けた(動きは同じ)'],['v1092','部品分け15回目: FX(エフェクト)と画面のボタン配置(約180行)を js/fx.js に分けた(動きは同じ)'],['v1091','部品分け14回目: インスペクタ(クリップの設定の窓・つまみ・約350行)を js/ins.js に分けた(動きは同じ)'],['v1090','部品分け13回目: 棒人間と1コマの描き方(約110行)を js/frame.js に分けた(動きは同じ)'],['v1089','部品分け12回目: 文字の描き方(ポイント・CH・字幕・見出し・テクスチャ・枠・約580行)を js/draw.js に分けた(動きは同じ)'],['v1088','部品分け11回目をやり直し: テンプレート編集ページ(画面3)を js/ptedit.js に分けた(動きは同じ)'],['v1087','確認用: 動きが止まるエラーが起きたら、画面の下に赤い帯で出す(スクショして送ってください)'],['v1086','v1084・v1085(テンプレート編集ページとコーナーの設定を別ファイルに分けた)を元に戻した(プロジェクトを開いても前の中身が出る報告のため)'],['v1083','部品分け10回目: ページ移動・⚙設定・容量・ホーム画面(約330行)を js/pages.js に分けた(動きは同じ)'],['v1082','部品分け9回目: 見出しテロップ(組み立て式・約250行)を js/heading.js に分けた(動きは同じ)'],['v1081','使っていない機能の削除(カット画面): 隠れていた ＜＞(1コマ移動)・▶‖▶▶・◁▷・自動字幕・書き出して字幕・残す範囲だけのタイムラインを消した'],['v1080','カット画面の↺⟳で、中間点(黄色い線)も戻せるようにした'],['v1079','部品分け8回目: カット画面(音声波形と＞＜ボタン・約400行)を js/cut.js に分けた(動きは同じ)'],['v1078','部品分け7回目: 書き出し(約980行)を js/export.js に分けた(動きは同じ)'],['v1077','部品分け6回目: BGM(曲の一覧・登録・入れ替え)を js/bgm.js に分けた(動きは同じ)'],['v1076','部品分け5回目: 字幕ページ(約4400行)を別ファイル(js/subtitle.js)へ。動きは変わりません'],['v1075','プロジェクトを開く時、押したらすぐ読み込み待ち(バイク)を出す。開き直した直後も続けて出す(固まって見えないように)'],['v1074','部品分け4回目: 共通の画面部品(確認の窓・画面下のお知らせ・読み込み待ちのアニメ)を別ファイル(js/ui.js)へ。動きは変わりません'],['v1073','部品チェックは、ダメな時(赤)だけ出すように変更'],['v1072','部品チェック(確認用): 起動して6秒後に、部品ファイルと保存データの入口がこのスマホで正しく読めるかを画面下に出します(タップで消えます)。アプリの動きは変わりません'],['v1071','保存したプロジェクトが空で開く報告を受けて、v1070(保存データの入口を別ファイルへ)を元に戻しました'],['v1070','部品分け3回目: 保存データの入口(IndexedDB の読み書き)を別ファイル(js/store.js)へ'],['v1069','部品分け2回目: 窓ガード(窓を開いたら外を暗くして触れなくする仕組み)を別ファイル(js/window-guard.js)へ。動きは変わりません'],['v1068','部品分け1回目: 書き出し用の外部部品2つ(mp4box・mp4-muxer)を別ファイル(js/lib/)へ。動きは変わりません'],['v1067','字幕ページの下の段に🗑(🎥の左): 今アクティブな字幕クリップを削除。「元に戻す」を3秒'],['v1066','字幕と字幕のつなぎ目など字幕が出ていない所でも、SEボタンでSEを入れられる'],['v1065','カット画面で戻す(スワイプ)を続けた後に更新すると、同じ動画の別の部分が複製されて入るのを直す'],['v1064','同じ動画の同じ所がタイムラインに2回ある時、後ろの所にも字幕を出す(前は字幕が3個だけで1つが出っぱなしだった)'],['v1063','タイムライン: 横画面から縦に戻すとタイムラインがずれて再生ヘッドが見えなくなっていたのを直した'],['v1062','横画面のシークバー: 再生中に3秒触らなければ隠れる。どこかを触ると出て、出ている時に▶やバーで止めたり飛ばしたりできる(隠れている時の最初のタッチは出すだけ)。カット・字幕・ナレーション・タイムライン共通'],['v1061','字幕ページ・タイムライン: 文字(字幕・CH・見出し)を「画面に今出ている絵の時間」に合わせて出す(重い時に文字が絵より先に出てずれた)。字幕ページのCH・見出しは変わった時だけ描き直して軽く'],['v1060','横画面: シークバーを触っている間は再生画面のボタン(文字)を消す。下の白い帯(ナビゲーションバー)はアプリを新しくすると横の間は隠れて、縦の時も暗い色になる'],['v1059','字幕ページのCH・見出しは、タイムラインの物をそのまま出す(タイムラインで直した見出しが字幕ページに出なかった)。横画面: 下の白い帯と上のコーナーのタブを消した'],['v1058','横画面: カット・字幕/ナレーション・タイムラインでスマホを横にすると、再生画面だけを大きく表示(下にシークバー=▶・バー・時間)。字幕/ナレーションはバーに字幕の切れ目、タイムラインはコーナーの色と名前。テンプレートの窓は右に出る。⛶ボタン・ブラウザの全画面・最初のタップで全画面・テキストテンプレート編集の全画面は廃止'],['v1057','見出し(自分で作ったテロップ): 2つ目以降のクリップも出る時のアニメーション、全てのクリップで消える時のアニメーションが効くように(1つ目のクリップの出る時だけ動いていた)'],['v1056','タイムライン: 段が2つのレーン(見出しなど)でクリップをダブルタップしても、レーンが閉じたり別のレーン(ch)がアクティブになったりせず、文字の変更の窓が開く'],['v1055','字幕テンプレートを切り替えた時、前のスタイルが新しいテンプレートに無ければ新しいテンプレートの一番上のスタイルにする(グループで切り替えるとストロークが効かなかった)。SEの◀▶は端で止まらず、SEと一緒に画面の外へ切れて消えていく(左の再生ボタンの下を通る)'],['v1054','字幕ページのSE: 長さのつまみを右端の上半分の白い長方形に(下半分の◀▶と重ならない)。選んだSEが画面の外に出たら◀▶も隠す'],['v1053','字幕ページのSE: 選んだSE(白い枠)の右端の白い丸を左右に動かすと長さが変わる(ループのSE=ループの長さ、ループでないSE=音の終わりまでの間で短く)。↺で戻せる(SEの位置・音量・削除も↺で戻るように)'],['v1052','字幕タイムライン: 今の列のクリップの隙間に再生ヘッドを動かしても、もう1つの列に切り替わらない。もう1つの列のクリップに新しく入った時だけ切り替わる'],['v1051','字幕クリップの端に再生ヘッドを寄せた時、もう1つの字幕タイムラインへ勝手に切り替わらないようにした(端の近くでは今の列のまま)'],['v1050','v1046の「アクティブな字幕クリップの範囲から再生ヘッドが出ない」をやめて元に戻した(字幕1と2が勝手に切り替わらないのはそのまま)'],['v1049','前の版で分割してからつなげた空白字幕が、伸ばしても空白が伸びない・後ろがずれないのを直した(空白の印を付け直す)'],['v1048','字幕の列(字幕タイムライン2)で空白字幕の端を動かした時も、空白の長さが変わり後ろのクリップがずれるようにした(前は波形の操作だけ)'],['v1047','文字別編集の画面では、再生画面のSEボタン(♪)もほかのボタンと同じように隠す'],['v1046','字幕クリップをアクティブにしている間は、波形や字幕の列をスワイプしても再生ヘッドがそのクリップの外へ出ない(端でブルッ)。空いた所か別のクリップをタップすると外れる。字幕1と2が同じ場所にあっても字幕2の長さを調整できる'],['v1045','空白字幕を改行で分割すると、1つ目の字幕が空白の長さいっぱいに戻って後ろの字幕と重なるのを直した'],['v1044','動画の終わり近くで＋で字幕を入れた時、動画の終わりまでの長さにする(はみ出して縮められなくならない)'],['v1043','止まっている時に再生ヘッドを動かすと、字幕が有る方の字幕タイムラインへ自動でアクティブが移る(再生中・1/2を自分で選んだ直後・両方空の時は移らない)'],['v1042','一覧の窓を共通の部品にした(まず色の窓から。見た目と操作は今まで通り)'],['v1041','字幕クリップを上下に動かしている間、移る先に「ここに入ります」の点線の見本を出す(重なる時は赤)。移した後も列の高さを変えず、移った先が分かるように'],['v1040','✂️・字幕調整のモードの時も、字幕クリップを長押しして上下に動かすと字幕タイムライン1↔2へ移る'],['v1039','字幕タイムラインのクリップを長押しして上下に動かすと、字幕タイムライン1↔2へ移る(移す先の同じ時間に字幕がある時は移さない・元に戻せる)'],['v1038','色の調整にストローク(□使う・幅・色)を追加。その色を付けた字幕はストロークも変わる'],['v1037','再生中に空白(黒)の所に入ると画面のボタンが出てしまうのを直す(動画を止めて時間だけ進めている間も再生中として隠す)'],['v1036','フィルター・エフェクトのボタンを色と同じ扱いに(タップで無し→順に・長押しで色と同じ一覧・ボタンは各3つまで・字幕テンプレートの詳細設定は1つだけ)'],['v1035','v1034の✂️長押しの変更を元に戻す(スワイプの向きは今まで通り)。動画を消した時に、削られた字幕が消えたり長く伸びて次の字幕と重なったりするのを直す(削った字幕の元の時間を付け直す・同じ列のクリップは重ねない)'],['v1034','字幕ページの✂️長押しで、指を離す瞬間に少しずれると、赤く見せていた範囲と違う所(再生ヘッドの片側だけ)が消えて、字幕が残ってずれるのを直す(離す直前に向きが変わった時は、見せていた範囲を消す)'],['v1033','再生画面のスタイルのボタンを「色」のボタンに。タップで 無し→ピンク→赤→青→黄色→緑 と回す。長押しで色の一覧(追加・削除・並べ替え・調整)。色の一覧は全部の字幕テンプレートで共通。文字別編集では選んだ文字だけ'],['v1032','字幕ページ: SEボタンの長押しの窓が空になる(SE名しか出ない)のを直す。再生ヘッドに入れたSEのループは回数で止まる(初めは5回・SEの調整の「ループ回数」で1〜20回)'],['v1031','タイムラインの見出しを長押しした窓からクリップを削除できるように修正'],['v1030','字幕ページの動画モードに1コマ削除とフレーム単位の波形を追加'],['v1029','字幕修正窓を再生画面の下に固定し、長い入力は欄内でスクロール'],['v1028','字幕編集：完了ボタンと改行モードを一列に。分割・改行・グループで空行も残せます'],['v1027','字幕の修正窓を短くし、入力欄の下に「保存して閉じる」「文字別編集」「❌」を横並びにしました'],['v1026','字幕ページの⬅️➡️: 同じ動画が何度も使われていても、今いる所から隣のクリップへ移動する'],['v1025','ホームのプロジェクトカード: サムネイル画像の長押しでも削除確認が出るように修正'],['v1024','ホームのプロジェクト長押し削除: 指を離してから確認窓を表示し、余分なタップやスクロールによる誤動作を防止'],['v1023','字幕を直して保存した時、文字数が多くても勝手に次のクリップに分けないように(分けるのは改行した所だけ。生成の文字数は自動生成の時だけ使う)'],['v1022','カットページ: ◇がある動画で回転・ズームすると、同じ動画の別の残す範囲も一緒に回ってしまうのを直す(今の範囲だけ変わる)'],['v1021','タイムラインのFXに シネマ(上下の黒帯)・フィルムノイズ・ノイズ を追加(字幕のシネマ・動きのノイズと同じ仕組み)'],['v1020','カット: 範囲を切る・戻すと回転やズームが消える不具合を直した。消した所(グレーの斜線)では動画を出さない(✎修正の時は暗く出す)'],['v1019','カット: 🔄で回すと画面いっぱいに広がる(縦動画を横に向けると16:9に)。縦動画で止めた時と再生中の見え方がずれるのを直した'],['v1018','カット: ◇の右に🔄ボタン。1回タップで今の範囲の画像を90度回転(ピンチ回転と同じ仕組み)'],['v1017','タイムライン: 選んだBGM・選んだ動画の下半分(音声波形)を上下にスライド=そのクリップの音量(上=大きく)'],['v1016','字幕ページのSE: 真ん中のSE名ボタンを無くした(名前は左上の札)。決定=白い枠の中をもう一度タップ・削除=白い枠の中を長押し。波形の読み込み中・読み込みを止めた時もSEの表示が消えないように'],['v1015','BGMの窓をSE一覧と同じ見た目に(使用中が光る・📁を無くす)。BGMの設定の「曲」をタップ=曲を選ぶ窓で入れ替え(前の曲・次の曲は無し)'],['v1014','字幕ページ: ◀ SE名 ▶ が出ている間、波形を上下にスライド=そのSEの音量(上=大きく・下=小さく。カットページの音量と同じ感じ)'],['v1013','タイムラインの再生でBGMが鳴らない時の対策: 曲を再生前に読み込む・エラーが出ても他の音は止めずに、画面に理由を出す'],['v1012','字幕ページのSEを再生ヘッドの位置に入れるように。SEは動画に付くので、動画を切ったり動かしたりしても一緒に動く(切った所のSEは消える)。波形にSEの音の形・鳴り始めの線・名前の札。SEの色の所をタップ=◀ SE名 ▶(◀▶=1コマずつ動かす・SE名=決定・SE名を長押し=削除)。今までのSEも同じ仕組みに移す'],['v1011','新規の確認で「はい」を押すと、ホーム画面を閉じてカットページに移る(前は移らなかった)'],
+{const v=document.createElement('div');v.textContent='v1102';v.id='ver';v.style.cssText='position:fixed;right:6px;bottom:4px;font:10px/1 monospace;color:var(--muted);opacity:.7;pointer-events:none;z-index:99';document.body.appendChild(v)
+  /* v443: 開く度に今のバージョンを大きく出す(v796: ？の長押しでいつでも再表示) */const showBig=()=>{if(document.getElementById('verBig'))return;const s=document.createElement('div');s.id='verBig';s.textContent=v.textContent;/* v468: アプリ(箱)の中ならアプリのバージョンも */{const A=window.BakuApp;let t='';try{t=A?(A.appVer?'アプリ '+A.appVer():'アプリ ver'+A.ver()):''}catch(e){}if(t){const d=document.createElement('div');d.style.cssText='font-size:24px;text-align:center;opacity:.85';d.textContent=t;s.appendChild(d)}}/* v657: 新しい3つの版の変更を短く(版を上げる時は先頭に1行足す。smoke.py が確認) */const CHANGELOG=[['v1102','部品分け25回目: 入力シート(約190行)を js/ed.js に分けた(動きは同じ)'],['v1101','部品分け24回目: クリップをつかんで動かす所(約60行)を js/drag.js に分けた(動きは同じ)'],['v1100','部品分け23回目: アプリの色の調整(約7行)を js/theme.js に分けた(動きは同じ)'],['v1099','部品分け22回目: 速度を入れる所(約20行)を js/spd.js に分けた(動きは同じ)'],['v1098','部品分け21回目: ✂の切る・消す(約60行)を js/scissors.js に分けた(動きは同じ)'],['v1097','部品分け20回目: 入れ替え(約110行)を js/swap.js に分けた(動きは同じ)'],['v1096','部品分け19回目: 複数選択(約80行)を js/multi.js に分けた(動きは同じ)'],['v1095','部品分け18回目: クリップを動かす時に引っ付く所(約20行)を js/snap.js に分けた(動きは同じ)'],['v1094','部品分け17回目: 速度表記(約30行)を js/sb.js に分けた(動きは同じ)'],['v1093','部品分け16回目: タイムラインのレーンの描き方(約175行)を js/lanes.js に分けた(動きは同じ)'],['v1092','部品分け15回目: FX(エフェクト)と画面のボタン配置(約180行)を js/fx.js に分けた(動きは同じ)'],['v1091','部品分け14回目: インスペクタ(クリップの設定の窓・つまみ・約350行)を js/ins.js に分けた(動きは同じ)'],['v1090','部品分け13回目: 棒人間と1コマの描き方(約110行)を js/frame.js に分けた(動きは同じ)'],['v1089','部品分け12回目: 文字の描き方(ポイント・CH・字幕・見出し・テクスチャ・枠・約580行)を js/draw.js に分けた(動きは同じ)'],['v1088','部品分け11回目をやり直し: テンプレート編集ページ(画面3)を js/ptedit.js に分けた(動きは同じ)'],['v1087','確認用: 動きが止まるエラーが起きたら、画面の下に赤い帯で出す(スクショして送ってください)'],['v1086','v1084・v1085(テンプレート編集ページとコーナーの設定を別ファイルに分けた)を元に戻した(プロジェクトを開いても前の中身が出る報告のため)'],['v1083','部品分け10回目: ページ移動・⚙設定・容量・ホーム画面(約330行)を js/pages.js に分けた(動きは同じ)'],['v1082','部品分け9回目: 見出しテロップ(組み立て式・約250行)を js/heading.js に分けた(動きは同じ)'],['v1081','使っていない機能の削除(カット画面): 隠れていた ＜＞(1コマ移動)・▶‖▶▶・◁▷・自動字幕・書き出して字幕・残す範囲だけのタイムラインを消した'],['v1080','カット画面の↺⟳で、中間点(黄色い線)も戻せるようにした'],['v1079','部品分け8回目: カット画面(音声波形と＞＜ボタン・約400行)を js/cut.js に分けた(動きは同じ)'],['v1078','部品分け7回目: 書き出し(約980行)を js/export.js に分けた(動きは同じ)'],['v1077','部品分け6回目: BGM(曲の一覧・登録・入れ替え)を js/bgm.js に分けた(動きは同じ)'],['v1076','部品分け5回目: 字幕ページ(約4400行)を別ファイル(js/subtitle.js)へ。動きは変わりません'],['v1075','プロジェクトを開く時、押したらすぐ読み込み待ち(バイク)を出す。開き直した直後も続けて出す(固まって見えないように)'],['v1074','部品分け4回目: 共通の画面部品(確認の窓・画面下のお知らせ・読み込み待ちのアニメ)を別ファイル(js/ui.js)へ。動きは変わりません'],['v1073','部品チェックは、ダメな時(赤)だけ出すように変更'],['v1072','部品チェック(確認用): 起動して6秒後に、部品ファイルと保存データの入口がこのスマホで正しく読めるかを画面下に出します(タップで消えます)。アプリの動きは変わりません'],['v1071','保存したプロジェクトが空で開く報告を受けて、v1070(保存データの入口を別ファイルへ)を元に戻しました'],['v1070','部品分け3回目: 保存データの入口(IndexedDB の読み書き)を別ファイル(js/store.js)へ'],['v1069','部品分け2回目: 窓ガード(窓を開いたら外を暗くして触れなくする仕組み)を別ファイル(js/window-guard.js)へ。動きは変わりません'],['v1068','部品分け1回目: 書き出し用の外部部品2つ(mp4box・mp4-muxer)を別ファイル(js/lib/)へ。動きは変わりません'],['v1067','字幕ページの下の段に🗑(🎥の左): 今アクティブな字幕クリップを削除。「元に戻す」を3秒'],['v1066','字幕と字幕のつなぎ目など字幕が出ていない所でも、SEボタンでSEを入れられる'],['v1065','カット画面で戻す(スワイプ)を続けた後に更新すると、同じ動画の別の部分が複製されて入るのを直す'],['v1064','同じ動画の同じ所がタイムラインに2回ある時、後ろの所にも字幕を出す(前は字幕が3個だけで1つが出っぱなしだった)'],['v1063','タイムライン: 横画面から縦に戻すとタイムラインがずれて再生ヘッドが見えなくなっていたのを直した'],['v1062','横画面のシークバー: 再生中に3秒触らなければ隠れる。どこかを触ると出て、出ている時に▶やバーで止めたり飛ばしたりできる(隠れている時の最初のタッチは出すだけ)。カット・字幕・ナレーション・タイムライン共通'],['v1061','字幕ページ・タイムライン: 文字(字幕・CH・見出し)を「画面に今出ている絵の時間」に合わせて出す(重い時に文字が絵より先に出てずれた)。字幕ページのCH・見出しは変わった時だけ描き直して軽く'],['v1060','横画面: シークバーを触っている間は再生画面のボタン(文字)を消す。下の白い帯(ナビゲーションバー)はアプリを新しくすると横の間は隠れて、縦の時も暗い色になる'],['v1059','字幕ページのCH・見出しは、タイムラインの物をそのまま出す(タイムラインで直した見出しが字幕ページに出なかった)。横画面: 下の白い帯と上のコーナーのタブを消した'],['v1058','横画面: カット・字幕/ナレーション・タイムラインでスマホを横にすると、再生画面だけを大きく表示(下にシークバー=▶・バー・時間)。字幕/ナレーションはバーに字幕の切れ目、タイムラインはコーナーの色と名前。テンプレートの窓は右に出る。⛶ボタン・ブラウザの全画面・最初のタップで全画面・テキストテンプレート編集の全画面は廃止'],['v1057','見出し(自分で作ったテロップ): 2つ目以降のクリップも出る時のアニメーション、全てのクリップで消える時のアニメーションが効くように(1つ目のクリップの出る時だけ動いていた)'],['v1056','タイムライン: 段が2つのレーン(見出しなど)でクリップをダブルタップしても、レーンが閉じたり別のレーン(ch)がアクティブになったりせず、文字の変更の窓が開く'],['v1055','字幕テンプレートを切り替えた時、前のスタイルが新しいテンプレートに無ければ新しいテンプレートの一番上のスタイルにする(グループで切り替えるとストロークが効かなかった)。SEの◀▶は端で止まらず、SEと一緒に画面の外へ切れて消えていく(左の再生ボタンの下を通る)'],['v1054','字幕ページのSE: 長さのつまみを右端の上半分の白い長方形に(下半分の◀▶と重ならない)。選んだSEが画面の外に出たら◀▶も隠す'],['v1053','字幕ページのSE: 選んだSE(白い枠)の右端の白い丸を左右に動かすと長さが変わる(ループのSE=ループの長さ、ループでないSE=音の終わりまでの間で短く)。↺で戻せる(SEの位置・音量・削除も↺で戻るように)'],['v1052','字幕タイムライン: 今の列のクリップの隙間に再生ヘッドを動かしても、もう1つの列に切り替わらない。もう1つの列のクリップに新しく入った時だけ切り替わる'],['v1051','字幕クリップの端に再生ヘッドを寄せた時、もう1つの字幕タイムラインへ勝手に切り替わらないようにした(端の近くでは今の列のまま)'],['v1050','v1046の「アクティブな字幕クリップの範囲から再生ヘッドが出ない」をやめて元に戻した(字幕1と2が勝手に切り替わらないのはそのまま)'],['v1049','前の版で分割してからつなげた空白字幕が、伸ばしても空白が伸びない・後ろがずれないのを直した(空白の印を付け直す)'],['v1048','字幕の列(字幕タイムライン2)で空白字幕の端を動かした時も、空白の長さが変わり後ろのクリップがずれるようにした(前は波形の操作だけ)'],['v1047','文字別編集の画面では、再生画面のSEボタン(♪)もほかのボタンと同じように隠す'],['v1046','字幕クリップをアクティブにしている間は、波形や字幕の列をスワイプしても再生ヘッドがそのクリップの外へ出ない(端でブルッ)。空いた所か別のクリップをタップすると外れる。字幕1と2が同じ場所にあっても字幕2の長さを調整できる'],['v1045','空白字幕を改行で分割すると、1つ目の字幕が空白の長さいっぱいに戻って後ろの字幕と重なるのを直した'],['v1044','動画の終わり近くで＋で字幕を入れた時、動画の終わりまでの長さにする(はみ出して縮められなくならない)'],['v1043','止まっている時に再生ヘッドを動かすと、字幕が有る方の字幕タイムラインへ自動でアクティブが移る(再生中・1/2を自分で選んだ直後・両方空の時は移らない)'],['v1042','一覧の窓を共通の部品にした(まず色の窓から。見た目と操作は今まで通り)'],['v1041','字幕クリップを上下に動かしている間、移る先に「ここに入ります」の点線の見本を出す(重なる時は赤)。移した後も列の高さを変えず、移った先が分かるように'],['v1040','✂️・字幕調整のモードの時も、字幕クリップを長押しして上下に動かすと字幕タイムライン1↔2へ移る'],['v1039','字幕タイムラインのクリップを長押しして上下に動かすと、字幕タイムライン1↔2へ移る(移す先の同じ時間に字幕がある時は移さない・元に戻せる)'],['v1038','色の調整にストローク(□使う・幅・色)を追加。その色を付けた字幕はストロークも変わる'],['v1037','再生中に空白(黒)の所に入ると画面のボタンが出てしまうのを直す(動画を止めて時間だけ進めている間も再生中として隠す)'],['v1036','フィルター・エフェクトのボタンを色と同じ扱いに(タップで無し→順に・長押しで色と同じ一覧・ボタンは各3つまで・字幕テンプレートの詳細設定は1つだけ)'],['v1035','v1034の✂️長押しの変更を元に戻す(スワイプの向きは今まで通り)。動画を消した時に、削られた字幕が消えたり長く伸びて次の字幕と重なったりするのを直す(削った字幕の元の時間を付け直す・同じ列のクリップは重ねない)'],['v1034','字幕ページの✂️長押しで、指を離す瞬間に少しずれると、赤く見せていた範囲と違う所(再生ヘッドの片側だけ)が消えて、字幕が残ってずれるのを直す(離す直前に向きが変わった時は、見せていた範囲を消す)'],['v1033','再生画面のスタイルのボタンを「色」のボタンに。タップで 無し→ピンク→赤→青→黄色→緑 と回す。長押しで色の一覧(追加・削除・並べ替え・調整)。色の一覧は全部の字幕テンプレートで共通。文字別編集では選んだ文字だけ'],['v1032','字幕ページ: SEボタンの長押しの窓が空になる(SE名しか出ない)のを直す。再生ヘッドに入れたSEのループは回数で止まる(初めは5回・SEの調整の「ループ回数」で1〜20回)'],['v1031','タイムラインの見出しを長押しした窓からクリップを削除できるように修正'],['v1030','字幕ページの動画モードに1コマ削除とフレーム単位の波形を追加'],['v1029','字幕修正窓を再生画面の下に固定し、長い入力は欄内でスクロール'],['v1028','字幕編集：完了ボタンと改行モードを一列に。分割・改行・グループで空行も残せます'],['v1027','字幕の修正窓を短くし、入力欄の下に「保存して閉じる」「文字別編集」「❌」を横並びにしました'],['v1026','字幕ページの⬅️➡️: 同じ動画が何度も使われていても、今いる所から隣のクリップへ移動する'],['v1025','ホームのプロジェクトカード: サムネイル画像の長押しでも削除確認が出るように修正'],['v1024','ホームのプロジェクト長押し削除: 指を離してから確認窓を表示し、余分なタップやスクロールによる誤動作を防止'],['v1023','字幕を直して保存した時、文字数が多くても勝手に次のクリップに分けないように(分けるのは改行した所だけ。生成の文字数は自動生成の時だけ使う)'],['v1022','カットページ: ◇がある動画で回転・ズームすると、同じ動画の別の残す範囲も一緒に回ってしまうのを直す(今の範囲だけ変わる)'],['v1021','タイムラインのFXに シネマ(上下の黒帯)・フィルムノイズ・ノイズ を追加(字幕のシネマ・動きのノイズと同じ仕組み)'],['v1020','カット: 範囲を切る・戻すと回転やズームが消える不具合を直した。消した所(グレーの斜線)では動画を出さない(✎修正の時は暗く出す)'],['v1019','カット: 🔄で回すと画面いっぱいに広がる(縦動画を横に向けると16:9に)。縦動画で止めた時と再生中の見え方がずれるのを直した'],['v1018','カット: ◇の右に🔄ボタン。1回タップで今の範囲の画像を90度回転(ピンチ回転と同じ仕組み)'],['v1017','タイムライン: 選んだBGM・選んだ動画の下半分(音声波形)を上下にスライド=そのクリップの音量(上=大きく)'],['v1016','字幕ページのSE: 真ん中のSE名ボタンを無くした(名前は左上の札)。決定=白い枠の中をもう一度タップ・削除=白い枠の中を長押し。波形の読み込み中・読み込みを止めた時もSEの表示が消えないように'],['v1015','BGMの窓をSE一覧と同じ見た目に(使用中が光る・📁を無くす)。BGMの設定の「曲」をタップ=曲を選ぶ窓で入れ替え(前の曲・次の曲は無し)'],['v1014','字幕ページ: ◀ SE名 ▶ が出ている間、波形を上下にスライド=そのSEの音量(上=大きく・下=小さく。カットページの音量と同じ感じ)'],['v1013','タイムラインの再生でBGMが鳴らない時の対策: 曲を再生前に読み込む・エラーが出ても他の音は止めずに、画面に理由を出す'],['v1012','字幕ページのSEを再生ヘッドの位置に入れるように。SEは動画に付くので、動画を切ったり動かしたりしても一緒に動く(切った所のSEは消える)。波形にSEの音の形・鳴り始めの線・名前の札。SEの色の所をタップ=◀ SE名 ▶(◀▶=1コマずつ動かす・SE名=決定・SE名を長押し=削除)。今までのSEも同じ仕組みに移す'],['v1011','新規の確認で「はい」を押すと、ホーム画面を閉じてカットページに移る(前は移らなかった)'],
   ['v1010','新規ボタン: 押すと「いましてる作業は削除されます」の確認窓(はい/いいえ)。はいでカットページへ'],
   ['v1009','タイムラインで字幕が固まって次の字幕が出ないのを直す(描く字幕の選び方が2か所で違っていた)'],['v1008','タイムラインで、離れた所に行があるグループの字幕が出っぱなしになり、その間の字幕が出ないのを直す(グループは行が出ている時と短いすき間だけ)'],['v1007','タイムラインで1つの字幕が出っぱなしになり、後の字幕が出ないのを直す(端が見つからない字幕はクリップの終わりまで伸ばさない・重なった時は後の字幕を出す)'],['v1006','文字別編集で画面の「字幕」ボタン=選んだ文字だけに字幕テンプレートの見た目(スタイル・テクスチャ・フィルター・フォント)。もう使っていない「太」の残りを削除(昔の太の字幕は普通の字幕で表示)'],['v1005','字幕テンプレートの詳細設定でスタイル・枠のテンプレートを選んでいる時も、再生画面に実際の字幕で見本が出るように(別のテンプレートの字幕を表示している時も)'],['v1004','スタイルに「テンプレート」20種(金・銀・炎・ホラー・テレビ番組風・ネオンなど。グラデーション・光沢・フチ3本・光・立体)。絵から選び、1回目で光って実際の字幕で見本・2回目で決定。メイン色・サブ色・不透明度を変えられる。今までの設定は「自分で設定」の中へ'],['v1003','タイムラインの再生で、字幕ページで付けたSEが鳴ったり鳴らなかったりするのを直す(動画の切り替わりで間が空いても鳴らす・再生を始める時にSEを先に読む)'],['v1002','字幕テンプレートを切り替えた時、前のテンプレートの詳細設定で入ったSE(スタイル・テクスチャ・フィルター・エフェクトも)が残って、SEを登録していないテンプレートでも鳴るのを直す'],['v1001','BGMのレーンで🧲の目印を長押しして長さを変えた時に、曲の窓が出てしまうのを直す(長押しの後に指を動かしたら曲の窓は出さない)'],['v1000','タイムラインの🧲: 目印(←↔→)と長押しスライド・再生ヘッドの引っ付きは、アクティブなレーンだけに戻した(CHを選んでいるのに動画クリップが動いていたのを直す)。伸ばす・縮める途中はほかのレーンのクリップの端に引っ付いて縦線'],['v999','タイムラインの🧲: 引っ付く先はタイムラインに見えているクリップの端だけ(カットページの切れ目・字幕ページの字幕には引っ付かない)。引っ付いた所に黄色い縦線。🧲ボタンは「選」を無くしてオン/オフだけ'],['v998','タイムラインの目印(←↔→)を長押しスライドして長さを変える時も🧲で引っ付く。字幕ページの⬅️➡️は、今の再生ヘッドがタイムラインのどのクリップにあるかで前・次を決める'],['v997','文字別編集の間は、波形をその字幕±1秒だけ表示し、再生もその中だけ(次へ行かない)。再生ヘッドを合わせてSEボタン=そこにSE(1つの字幕に1つまで)'],
 ['v996','文字別編集で文字を選んでいる時: スタイル・テクスチャ・フィルターのボタンは選んだ文字だけに効く(一覧の上から順に・最後はなし)。SEボタンは再生ヘッドの所から鳴る。効かないボタンは消える'],
