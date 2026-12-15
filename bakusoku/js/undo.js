@@ -33,7 +33,7 @@ function $run(){
   const FU=[],FR=[];let last=null,lastSig='',down=0;
   const cp=()=>({clips:_M.clips.slice(),segs:_M.segs.map(q=>({...q,fx:_M.fxC(q.fx)})),draft:[..._M.draft].map(([c,v])=>[c,v.map(q=>({...q}))]),
     items:_M.items.map(o=>({...o})),itemId:_M.itemId,corners:JSON.parse(JSON.stringify(_M.corners)),tailPad:_M.tailPad,cur:_M.cur,pend:_M.clips.map(c=>c.pend),re:{on:_M.reOn,bak:_M.reBak&&_M.reBak.map(q=>({...q,fx:_M.fxC(q.fx)})),ed:[..._M.reEd].map(([c,e])=>[c,{r:e.r.map(q=>({...q})),tgt:e.tgt}])},mks:[...(window.cutMks||[])].map(([c,v])=>[c,v.slice()])});
-  const sig=()=>{try{return JSON.stringify([_M.clips.map(c=>c.key),_M.segs.map(q=>[q.clip?q.clip.key:0,q.start,q.end,q.cn,q.bk,q.bo,q.sp,q.fx]),_M.items,_M.corners,_M.tailPad,[...(window.cutMks||[])].map(([c,v])=>[c.key,v]),_M.clips.map(c=>!!c.pend)])}catch(e){return ''}};
+  const sig=()=>{try{return JSON.stringify([_M.clips.map(c=>c.key),_M.segs.map(q=>[q.clip?q.clip.key:0,q.start,q.end,q.cn,q.bk,q.bo,q.sp,q.spd||1,q.fx]),_M.items,_M.corners,_M.tailPad,[...(window.cutMks||[])].map(([c,v])=>[c.key,v]),_M.clips.map(c=>!!c.pend)])}catch(e){return ''}};
   const on=()=>(!_M.$('s1').hidden||!_M.$('s2').hidden)&&!document.body.classList.contains('editing');
   window.fineReset=()=>{FU.length=0;FR.length=0;last=null;lastSig=''};
   /* v479: 下書きへの入れ替えそのものは1操作として覚えない */window.fineMark=f=>{chk();f();if(lastSig){last=cp();lastSig=sig()}};
@@ -62,7 +62,12 @@ function $run(){
     last=cp();lastSig=sig()};
   /* 黄色は次の操作(指を置く)まで */addEventListener('pointerdown',()=>{if(window.cwHi){window.cwHi=null;window.cwfDraw&&cwfDraw()}},true);
   window.fineUndo=()=>{chk();if(!FU.length)return false;FR.push(cp());put(FU.pop());return true};
-  window.fineRedo=()=>{if(!FR.length)return false;FU.push(cp());put(FR.pop());return true};
+  /* v1150: 次の定期記録より先にやり直しても、間に入った新しい編集を上書きしない。 */
+  window.fineRedo=()=>{
+    if(!FR.length)return false;
+    if(sig()!==lastSig){chk();return false}
+    if(!_M.restored||_M.pBusy)return false;
+    FU.push(cp());put(FR.pop());return true};
   window.fineN=()=>[FU.length,FR.length];
   const ob=window.bkBack;
   window.bkBack=()=>{

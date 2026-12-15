@@ -2981,7 +2981,7 @@ function vidDel(t,side){const f=fromV(t);if(!f)return;const r=f.r,M=mkLim(r,t);l
     txCut(g,Math.max(g.a,x),Math.min(g.b,y));if(!g.t){cur.list.splice(cur.list.indexOf(g),1);return}if(g.a<x&&g.b<=y+1e-3)g.b=x;else if(g.a>=x-1e-3&&g.b>y)g.a=y;/* v1035: 削った字幕は、見えている端で元の動画の時間を付け直す(前の範囲の外の時間が残って、消えたり長く伸びたりしていた) */delete g.ca;delete g.cb});
   ann(cur.list);let ok;
   if(r.blank){const d=r.v1-r.v0;ok=true;if(x<=r.v0+1e-3&&y>=r.v1-1e-3)window.blankDel&&window.blankDel(r.key);else ok=window.blankFit&&window.blankFit(r.key,x<=r.v0+1e-3?y-r.v0:0,x<=r.v0+1e-3?d:x-r.v0)}
-  else ok=window.clipCut&&window.clipCut(r.key,r.a+(x-r.v0),r.a+(y-r.v0));
+  else ok=window.clipCut&&window.clipCut(r.key,r.a+(x-r.v0),r.a+(y-r.v0),r.seg,false);
   if(!ok){applySnap(S,'');st('ここでは削除できません');return}
   /* v721: 削除した所に再生ヘッドを残す(最初の字幕=先頭へ飛ばない) */reJob();laneFix(cur.list);sel=null;save();showAt(Math.min(x,VD));rKeep=true;drawResults();drawWf();cutToast(S,SV||null)}
 window.subFrameCut=()=>{
@@ -3268,11 +3268,14 @@ function genDef(list){(list||[]).forEach(g=>{if(g&&!g.gap&&!g.bl&&!g.grp)try{stD
 function rndFont(list){(list||[]).forEach(g=>{if(g&&!g.bl&&!g.man)g.fk=Math.random()<.3?'lanove':'yusei'});return list}
 /* v279: 普通の字幕の端を v0→v1 に動かした時、その分の動画を切る(縮めた時)/カットで捨てた続きを戻す(伸ばした時。カットの切れ目の時だけ) */
 function vidEdge(g,k,v0,v1){const dv=v1-v0;if(Math.abs(dv)<0.02||!window.clipCut)return false;const key=k==='b'?g.kb:g.ka,ct=k==='b'?g.ob:g.oa;
-  const J=JOB.filter(q=>!q.blank&&q.key===key&&ct>=q.a-0.02&&ct<=q.b+0.02),r=J.find(q=>k==='b'?Math.abs(q.b-ct)<0.05:Math.abs(q.a-ct)<0.05)||J.find(q=>k==='b'?ct>q.a+0.02:ct<q.b-0.02)||J[0];if(!r)return false;let ok=false;
-  if(k==='b'){if(dv<0){const t1=Math.max(r.a,ct+dv);if(window.clipCut(key,t1,Math.min(ct,r.b))){g.ob=t1;ok=true}}
-    else if(Math.abs(ct-r.b)<0.05){const n=window.clipExt(key,r.b,r.b+dv);if(n!=null){g.ob=n;ok=true}}}
-  else{if(dv>0){const t2=Math.min(r.b,ct+dv);if(window.clipCut(key,Math.max(ct,r.a),t2)){g.oa=t2;ok=true}}
-    else if(Math.abs(ct-r.a)<0.05){const n=window.clipExt(key,r.a,r.a+dv);if(n!=null){g.oa=n;ok=true}}}
+  /* v1149: 素材の時刻が同じでも、字幕画面上の位置で何度目の映像かを区別する。 */
+  const candidates=JOB.filter(q=>!q.blank&&q.key===key&&ct>=q.a-0.02&&ct<=q.b+0.02);
+  const here=candidates.filter(q=>Math.abs(q.v0+(ct-q.a)-v0)<0.02);
+  const J=here.length?here:candidates,r=J.find(q=>k==='b'?Math.abs(q.b-ct)<0.05:Math.abs(q.a-ct)<0.05)||J.find(q=>k==='b'?ct>q.a+0.02:ct<q.b-0.02)||J[0];if(!r)return false;let ok=false;
+  if(k==='b'){if(dv<0){const t1=Math.max(r.a,ct+dv);if(window.clipCut(key,t1,Math.min(ct,r.b),r.seg,false)){g.ob=t1;ok=true}}
+    else if(Math.abs(ct-r.b)<0.05){const n=window.clipExt(key,r.b,r.b+dv,r.seg);if(n!=null){g.ob=n;ok=true}}}
+  else{if(dv>0){const t2=Math.min(r.b,ct+dv);if(window.clipCut(key,Math.max(ct,r.a),t2,r.seg,false)){g.oa=t2;ok=true}}
+    else if(Math.abs(ct-r.a)<0.05){const n=window.clipExt(key,r.a,r.a+dv,r.seg);if(n!=null){g.oa=n;ok=true}}}
   if(ok){delete g.ca;delete g.cb}return ok}
 function reJob(){buildJob();Object.values(R).forEach(r=>{remap(r.raw,r,'raw');remap(r.fix,r,'fix');try{semPurge(r)}catch(_){}});setPos(Math.min(pos,VD))}
 /* v900: 空白字幕(空白縦/横)=空白の長さと字幕の長さは完全連動。長さを変えたら空白の長さも変わり、後ろの字幕・動画は丸ごと後ろへずれる(隣を縮めたり消したりしない) */

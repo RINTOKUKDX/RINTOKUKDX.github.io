@@ -36,11 +36,8 @@ function cutEdit(s){const c=s.clip;if(!c||!_M.clips.includes(c)||_M.segs.indexOf
 function segAt(s){let a=0;for(const q of _M.segs){if(q===s)return a;a+=_M.segD(q)}return -1}
 /* v601: クリップを消して後ろ(動画・字幕・ナレーション等)を詰める / 空白を残す */
 function segDelClose(L){const ga=segAt(L[0]),D=L.reduce((a,q)=>a+_M.segD(q),0),gb=ga+D,cn=L[0].cn;_M.segHist();_M.segU[_M.segU.length-1].rb=true;_M.segU[_M.segU.length-1].items=_M.cloneItems();
-  _M.segs.splice(_M.segs.indexOf(L[0]),L.length);if(_M.corners.length)_M.itemCn();
-  _M.items=_M.items.filter(o=>{if(o.full||o.lane===6)return true;if(_M.corners.length&&o.cn!==cn)return true;const s0=o.start,e0=o.end;
-    if(s0>=ga-1e-6&&e0<=gb+1e-6&&e0>s0)return false;const f=t=>t<=ga?t:t>=gb?t-D:ga;
-    o.start=f(s0);o.end=Math.max(o.start+0.05,f(e0));if((o.lane===5||o.lane===8)&&s0>ga&&s0<gb)o.off=(o.off||0)+(gb-s0);return true});
-  if(_M.selItem&&!_M.items.includes(_M.selItem))_M.selItem=null;
+  _M.cutLinkedItems(ga,gb,cn);
+  _M.segs.splice(_M.segs.indexOf(L[0]),L.length);
   _M.cornerSync();_M.resetOut();_M.renderLanes();_M.renderSegs();_M.seekGlobal(_M.gt>=gb?_M.gt-D:Math.min(_M.gt,ga));_M.tlDelToast()}
 function segDelGap(L){const D=L.reduce((a,q)=>a+_M.segD(q),0);_M.segHist();_M.segU[_M.segU.length-1].rb=true;_M.segU[_M.segU.length-1].items=_M.cloneItems();_M.segs.splice(_M.segs.indexOf(L[0]),L.length,{clip:null,start:0,end:D,cn:L[0].cn});
   _M.cornerSync();_M.resetOut();_M.renderLanes();_M.renderSegs();_M.seekGlobal(_M.gt)}

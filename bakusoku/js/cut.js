@@ -360,15 +360,18 @@ window.blankSet=(bk,L)=>{let a=0,k=-1;for(let i=0;i<_M.segs.length;i++){if(_M.se
   const add=L-d,cn=_M.segs[k].cn;_M.segHist();_M.segU[_M.segU.length-1].items=_M.cloneItems();_M.segs[k].start=0;_M.segs[k].end=L;
   _M.items.forEach(o=>{if(_M.corners.length&&o.cn!==cn)return;if(o.start>=a+d-1e-6){o.start+=add;o.end+=add}else if(o.lane===6&&o.end>a+d-1e-6){o.end+=add}});
   if(_M.corners.length)_M.cornerSync();else _M.cornerRebase();_M.resetOut();_M.renderLanes();_M.renderSegs();try{saveState&&saveState()}catch(e){}return true};
-window.clipCut=(key,t1,t2,exact)=>{const i=exact?_M.segs.indexOf(exact):-1;
+/* v1149: 通常の削除でも選んだ範囲を渡す。1コマ削除の時だけ短い端まで残す。 */
+window.clipCut=(key,t1,t2,exact,frame=!!exact)=>{const i=exact?_M.segs.indexOf(exact):-1;
   const f=exact?(i<0?null:{i,a:_M.segs.slice(0,i).reduce((a,q)=>a+_M.segD(q),0)}):segAtClip(key,(t1+t2)/2);
-  if(!f)return false;const q=_M.segs[f.i],min=exact?1e-6:0.02;t1=Math.max(q.start,t1);t2=Math.min(q.end,t2);const cut=t2-t1;if(cut<min)return false;
-  const K=_M.spdOf(q),G1=f.a+(t1-q.start)/K,G2=G1+cut/K,cn=q.cn;_M.segHist();_M.segU[_M.segU.length-1].items=_M.cloneItems();
+  if(!f)return false;const q=_M.segs[f.i],min=frame?1e-6:0.02;t1=Math.max(q.start,t1);t2=Math.min(q.end,t2);const cut=t2-t1;if(cut<min)return false;
+  /* 残さない微小な端も、実際に映像から消える時間に含める。 */
+  if(t1-q.start<=min)t1=q.start;if(q.end-t2<=min)t2=q.end;
+  const K=_M.spdOf(q),G1=f.a+(t1-q.start)/K,G2=f.a+(t2-q.start)/K,cn=q.cn;_M.segHist();_M.segU[_M.segU.length-1].items=_M.cloneItems();
+  _M.cutLinkedItems(G1,G2,cn);
   /* v717: 頭の切れ目(sp)は残す。後ろ側は同じクリップの続き */const ps=[];if(t1-q.start>min)ps.push({clip:q.clip,start:q.start,end:t1,cn,sp:q.sp,spd:q.spd,fx:_M.fxC(q.fx)});if(q.end-t2>min)ps.push({clip:q.clip,start:t2,end:q.end,cn,sp:ps.length?undefined:q.sp,spd:q.spd,fx:_M.fxC(q.fx)});_M.segs.splice(f.i,1,...ps);
-  _M.items.forEach(o=>{if(_M.corners.length&&o.cn!==cn)return;if(o.start>=G2-1e-6){o.start-=G2-G1;o.end-=G2-G1}else if(o.end>G1+1e-6&&o.start<G2){const s0=Math.max(o.start,G1),e0=Math.min(o.end,G2);o.end=Math.max(o.start+0.05,o.end-(e0-s0))}});
   segDone();return true};
-window.clipExt=(key,t,tn)=>{let a=0,k=-1,end=tn>t;for(let i=0;i<_M.segs.length;i++){const q=_M.segs[i];if(q.clip&&q.clip.key===key&&Math.abs((end?q.end:q.start)-t)<0.05){k=i;break}a+=_M.segD(q)}if(k<0)return null;
-  const q=_M.segs[k];tn=end?Math.min(q.clip.d||tn,tn):Math.max(0,tn);
+window.clipExt=(key,t,tn,exact)=>{let a=0,k=-1,end=tn>t;for(let i=0;i<_M.segs.length;i++){const q=_M.segs[i];if(q.clip&&(exact?q===exact:q.clip.key===key)&&Math.abs((end?q.end:q.start)-t)<0.05){k=i;break}a+=_M.segD(q)}if(k<0)return null;
+  const q=_M.segs[k];key=q.clip.key;tn=end?Math.min(q.clip.d||tn,tn):Math.max(0,tn);
   /* 同じ動画の他の範囲と重ならない所まで */_M.segs.forEach(o=>{if(o===q||!o.clip||o.clip.key!==key)return;if(end&&o.start>=q.end-1e-3)tn=Math.min(tn,o.start);if(!end&&o.end<=q.start+1e-3)tn=Math.max(tn,o.end)});const add=Math.abs(tn-(end?q.end:q.start));if(add<0.02)return null;const G=end?a+_M.segD(q):a,cn=q.cn,addG=add/_M.spdOf(q);
   _M.segHist();_M.segU[_M.segU.length-1].items=_M.cloneItems();if(end)q.end=tn;else q.start=tn;
   _M.items.forEach(o=>{if(_M.corners.length&&o.cn!==cn)return;if(o.start>=G-1e-6){o.start+=addG;o.end+=addG}else if(o.lane===6&&o.end>G-1e-6){o.end+=addG}});

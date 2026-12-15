@@ -2,6 +2,31 @@
    window.BKScissors(_M) で中身を作る。_M は本体の受け渡し口(本体の名前を _M.名前 で今の値として読む・書く)。
    本体が使う名前を返す。 */
 window.BKScissors=function(_M){
+/* v1148: 動画と一緒に [a,b) を詰める。a,b は倍速を反映したタイムラインの秒数。 */
+function cutLinkedItems(a,b,cn){
+  const d=b-a,eps=1e-6,kept=[];
+  if(_M.corners.length)_M.itemCn();
+  for(const o of _M.items){
+    const s=o.start,e=o.end;
+    if(o.full||o.lane===6||(_M.corners.length&&o.cn!==cn)||e<=s||e<=a+eps){kept.push(o);continue}
+    if(s>=b-eps){o.start=s-d;o.end=e-d;kept.push(o);continue}
+    if(s>=a-eps&&e<=b+eps)continue;
+    const media=o.lane===5||o.lane===8;
+    if(media&&s<a-eps&&e>b+eps){
+      /* 音声・動画2が切れ目をまたぐ場合、後半は削除分を飛ばした素材位置から再生する。 */
+      const right={...o,id:_M.itemId++,start:a,end:e-d,off:(o.off||0)+b-s};
+      if(o.fx)right.fx=_M.fxC(o.fx);
+      /* 元の両端のフェードは残し、新しくできたつなぎ目には付けない。 */
+      delete o.fo;delete o.foc;delete right.fi;delete right.fic;delete right.ixd;delete right.ixdc;
+      o.end=a;kept.push(o,right);continue;
+    }
+    if(media&&s>=a-eps)o.off=(o.off||0)+b-s;
+    o.start=Math.min(s,a);o.end=e>b?e-d:a;
+    if(o.end>o.start+eps)kept.push(o);
+  }
+  _M.items=kept;
+  if(_M.selItem&&!kept.includes(_M.selItem))_M.selItem=null;
+}
 /* v590: ✂の長押しスワイプ。dir<0=再生ヘッドの左側(そのクリップの頭まで)を消す／dir>0=右側(終わりまで)。消した所は詰める(後ろの字幕・ナレーションなども一緒に前へ) */
 /* v782: ✂の対象。選んだクリップ／アクティブなレーン(動画以外)の再生ヘッドの所のクリップ。無ければ動画(全部のレーンが詰まる) */
 function cutItTgt(){if(_M.selItem&&_M.items.includes(_M.selItem))return _M.selItem;if(_M.actLane==null||_M.actLane===0||_M.actLane===7)return null;return _M.items.find(o=>o.lane===_M.actLane&&_M.gt>o.start&&_M.gt<o.end)||false}
@@ -21,12 +46,8 @@ function tlDelSide(dir){
   /* v783: 動画のレーンをアクティブにしている時は動画だけ消して空白にする(他のレーンはそのまま) */
   if(_M.actLane===0||_M.actLane===7){const g={clip:null,start:0,end:dl,cn:q.cn};
     _M.segs.splice(ia,ib-ia+1,...(!dir?[g]:dir<0?[g,...keep]:[...keep,g]));_M.cornerSync();_M.resetOut();_M.renderLanes();_M.renderSegs();_M.seekGlobal(_M.gt);_M.flashSel(!dir?'動画を削除して空白にしました':(dir<0?'左側':'右側')+'を動画だけ削除して空白にしました');return}
+  cutLinkedItems(ra,rb,q.cn);
   _M.segs.splice(ia,ib-ia+1,...keep);
-  /* 詰める: 消した範囲の後ろを前へ。範囲の中の物は縮める(全部中に入っていたら消す) */
-  const f=t=>t<=ra?t:t>=rb?t-dl:ra;
-  _M.items=_M.items.filter(o=>{if(o.full||o.lane===6)return true;if(_M.corners.length&&o.cn!==q.cn)return true;
-    const s0=o.start,e0=o.end;if(s0>=ra-1e-6&&e0<=rb+1e-6&&e0>s0)return false;
-    o.start=f(s0);o.end=Math.max(o.start+0.05,f(e0));if((o.lane===5||o.lane===8)&&s0>ra&&s0<rb)o.off=(o.off||0)+(rb-s0);return true});
   const ng=dir>0?_M.gt:ra;
   _M.cornerSync();_M.resetOut();_M.renderLanes();_M.renderSegs();_M.seekGlobal(ng);
   if(!dir)tlDelToast();else _M.flashSel((dir<0?'左側':'右側')+'を削除して詰めました')}
@@ -63,4 +84,4 @@ function splitSegAt(t){
   {const kj=segJoinAt(t);if(kj>=0){_M.segHist();_M.segs[kj].sp=1;_M.resetOut();_M.renderLanes();_M.renderSegs();_M.seekGlobal(_M.gt);return}}
   _M.flashSel('ここでは分けられません');
 }
-return{splitAllAt,splitIt,splitSegAt,tlDelSide,tlDelToast,tlPvDraw,twPvR}};
+return{cutLinkedItems,splitAllAt,splitIt,splitSegAt,tlDelSide,tlDelToast,tlPvDraw,twPvR}};
