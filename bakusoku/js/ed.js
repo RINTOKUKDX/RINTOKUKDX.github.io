@@ -60,7 +60,7 @@ function subActive(){
   if(!_M.subNew||!_M.curGrp)return null;
   const g=_M.items.filter(o=>(o.lane===3||o.fromSub)&&o.grp===_M.curGrp).sort((a,b)=>a.start-b.start);return g[g.length-1]||null}
 function openSubNew(fresh){
-  if(fresh){_M.curGrp=_M.nextGrp();_M.subWarn=null;_M.subAct=null}
+  if(fresh){_M.curGrp=_M.nextGrp();_M.subAct=null}
   _M.boldView=false;
   _M.pausePreview();_M.subNew=true;_M.selItem=null;_M.actLane=3;
   _M.$('edT').textContent=_M.laneName(3);_M.$('edT').hidden=false;_M.$('edStBtn').hidden=true;_M.$('edSt').hidden=true;_M.$('edDel').hidden=true;_M.$('edSp').hidden=true;

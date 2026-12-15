@@ -63,19 +63,6 @@ function sbDraw(g,W,H,K,t,o){o=o||{};/* v623: 不透明度は別のキャンバ�
     /* v600: 縁どりなし(白い文字だけ。シャドウは設定どおり) */if(sh>0){g.shadowColor='rgba(0,0,0,'+Math.min(1,sh/100)+')';g.shadowBlur=u*0.08;g.shadowOffsetX=u*0.02;g.shadowOffsetY=u*0.02}if(sw>0){g.save();g.shadowColor='transparent';g.strokeStyle=scol;g.lineWidth=SW*1.6;g.strokeText(tx,gx-u*1.05,gy-u*0.08);g.restore()}g.fillStyle=col;g.fillText(tx,gx-u*1.05,gy-u*0.08);g.restore()}}
 /* 今の時間のクリップに速度表記が入っていれば描く(プレビュー・書き出し共通) */
 function sbOver(g,W,H,t){if(t>=_M.segSum()-0.001)return;const it=_M.items.find(o=>o.lane===10&&t>=o.start&&t<o.end);if(!it)return;const L=_M.locate(t),s=L&&_M.segs[L.i];if(!s||!s.clip)return;sbDraw(g,W,H,_M.spdOf(s),t,it.sb||{})}
-/* インスペクタ「速度」の中: □アニメーション ▼(大きさ・シャドウ) */
-function sbUI(box,tg,M,only){let pushed=false;const g0=()=>{const l=tg();return(l[0]&&l[0].fx&&l[0].fx.sb)||{}};
-  const put=(k,v)=>{if(!pushed){pushed=true;_M.segHist()}tg().forEach(o=>{o.fx=_M.fxC(o.fx)||{};const x=Object.assign({sz:1,sh:50},o.fx.sb||{});x[k]=v;o.fx.sb=x;if(!x.on&&x.sz===1&&x.sh===50)delete o.fx.sb;if(!Object.keys(o.fx).length)delete o.fx});draw();_M.renderPreview();M.upd&&M.upd()};
-  const r=document.createElement('div');r.className='r';const lb=document.createElement('span');lb.textContent='速度表記';
-  const tg0=tg,corn=()=>{const l=tg0(),c=l[0]&&l[0].cn;return c==null||!_M.corners.length?l:_M.segs.filter(q=>q.clip&&q.cn===c)};
-  const onT=v=>{const keep=tg;tg=corn;put('on',v);tg=keep;_M.renderLanes()};
-  const cb=M.btn('',()=>{const v=!g0().on;if(v&&!_M.segs.some(_M.sbOnS))_M.cdlg('レーンを追加します',[['はい',()=>onT(true)],['×']]);else onT(v)},'flex:1');const ar=M.btn('▼',()=>{pn.hidden=!pn.hidden;ar.textContent=pn.hidden?'▼':'▲'},'flex:none;min-width:44px');ar.setAttribute('aria-label','速度表記の大きさ・シャドウ');
-  r.append(lb,cb,ar);if(!only)box.appendChild(r);
-  const pn=document.createElement('div');pn.hidden=!only;pn.style.cssText='border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin:2px 0 4px';box.appendChild(pn);
-  const sl=(t,k,mn,mx,st,fm)=>{const q=document.createElement('div');q.className='r';const l=document.createElement('span');l.textContent=t;const i=document.createElement('input');i.type='range';i.min=mn;i.max=mx;i.step=st;const v=document.createElement('div');v.className='v';
-    i.oninput=()=>put(k,+i.value);q.append(l,i,v);pn.appendChild(q);return()=>{const x=g0()[k];const y=x==null?(k==='sz'?1:50):x;if(document.activeElement!==i)i.value=y;v.textContent=fm(y)}};
-  const ds=[sl('大きさ','sz',0.1,2,0.05,x=>Math.round(x*100)+'%'),sl('シャドウ','sh',0,100,1,x=>x?Math.round(x)+'%':'オフ')];
-  function draw(){const on=!!g0().on;cb.textContent=(on?'☑':'☐')+' アニメーション';cb.setAttribute('aria-pressed',String(on));ds.forEach(f=>f())}draw()}
 function drawFrame(g,W,H,vid,t){
   /* v987: ムーブのズームアウト中は、中身(動画＋字幕だけ)を裏に描いて小さくする。見出し・CHロゴ・タイムラインのエフェクトなどは出さない */if(!drawFrame._in&&!drawFrame._ov&&window.subMvOut){const MO=window.subMvOut(t);if(MO){let C=drawFrame._oc;if(!C)C=drawFrame._oc=document.createElement('canvas');if(C.width!==W||C.height!==H){C.width=W;C.height=H}const cg=C.getContext('2d');cg.setTransform(1,0,0,1,0,0);cg.globalAlpha=1;cg.filter='none';cg.globalCompositeOperation='source-over';drawFrame._in=1;try{drawFrame(cg,W,H,vid,t)}finally{drawFrame._in=0}window.mvOutPaint(g,C,W,H,MO,t);return}}
   const OUT=!!drawFrame._in,OV=!!drawFrame._ov;/* v1059: OV=字幕ページ用。CH・見出し(レーン1・2)だけを透明なキャンバスに描く */

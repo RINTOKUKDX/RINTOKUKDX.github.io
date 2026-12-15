@@ -140,9 +140,6 @@ function hdItemIns(it){_M.selItem=it;_M.actLane=it.lane;_M.renderLanes();const T
     foot:[]}),{tab:0,open:0});
   hdPlace(_M.$('insP'));
   _M.seekGlobal(_M.gt>=it.start&&_M.gt<it.end?_M.gt:it.start+0.01)}
-/* 作ったテロップの一覧から選んで、見出しの項目に付ける */
-function hdPick(it){const A=hdAll(),ids=Object.keys(A);if(!ids.length){_M.flashSel('まだテロップがありません');return}
-  _M.cdlg('どのテロップにしますか？',ids.map(id=>[A[id].name||'テロップ',()=>{_M.pushHist();hdApply(it,hdFix(A[id]));_M.renderLanes();_M.renderPreview();hdItemIns(it)}]).concat([['閉じる']]))}
 /* 「テロップを作る」: 一覧(編集)と新しく作る */
 function hdHome(){const A=hdAll(),ids=Object.keys(A);
   _M.cdlg('テロップを作る・編集',[['＋ かんたんに作る（テンプレートから）',()=>hdBuild(null,{easy:1})],['＋ しっかり作る（組み立て式）',()=>hdBuild(null,{full:1})]].concat(ids.map(id=>['✎ '+(A[id].name||'テロップ')+' を編集',()=>hdBuild(id)])).concat([['閉じる']]))}

@@ -921,8 +921,6 @@ function grOn(force){const pl=$('pl');if(!pl||(pl.classList.contains('stDrg')&&!
   if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='t_grid';e.setAttribute('viewBox','0 0 100 100');e.setAttribute('preserveAspectRatio','none');e.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7';pl.appendChild(e)}
   const S=grGet();let h='';S.v.forEach(x=>h+=grLn(x*100,0,x*100,100));S.h.forEach(y=>h+=grLn(0,y*100,100,y*100));e.innerHTML=h;e.style.opacity=S.op/100;e.style.display=S.on?'':'none'}
 function grOff(){const pl=$('pl');if(pl)pl.classList.remove('stDrg');const e=document.getElementById('t_grid');if(e)e.remove()}
-/* v911: 画面に出ているグループの行のうち、触った点に一番近い行(字幕クリップ) */
-function grNear(o0,x,y){let best=null,bd=1e9;if(!o0)return null;for(const c of o0.children){if(!c._r||c.style.visibility==='hidden')continue;const r=(c.querySelector('.grLs')||c).getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=c._r}}return best}
 /* 動かし始めた時の字幕の置く点(再生画面の左上からのpx)。太はDOMの中心、それ以外は字幕を描いた時の置く点 */
 function grCenter(o0){const pl=$('pl');if(!pl)return null;const R=pl.getBoundingClientRect();/* v889: グループの1行だけ動かす時は、その行の真ん中 */if(arguments[1]&&o0){const sp=[...o0.children].find(c=>c._r===arguments[1]);if(sp){const r=sp.getBoundingClientRect();return{x:r.left+r.width/2-R.left,y:r.top+r.height/2-R.top}}}if(o0&&o0.classList.contains('big')&&o0.textContent){const r=o0.getBoundingClientRect();return{x:r.left+r.width/2-R.left,y:r.top+r.height/2-R.top}}
   const b=o0&&o0._sb;return b&&b.cx!=null?{x:b.cx,y:b.cy}:null}
@@ -1143,21 +1141,11 @@ function tapSp(g){/* v735: 空白=空白文字テンプレートを順に */if(g
   stSpNext(g);dtRows([g]);tapDone(stJ(STK(g)))}
 /* v565: 真ん中のタップ=字幕テンプレートを一覧の順に(太の描き方は次へ行く前に「太」(枠付き)を挟む) */
 function stSpNext(g){delete g.fr;const L=stOrd(g.bl?'k':g.grp);g.sp=L[(L.indexOf(STK(g))+1)%L.length];g.spm=true}
-const ALN=['t','c','b'],ALT={t:'上揃え',c:'中央揃え',b:'下揃え'};
-/* v792: 位置テンプレートの上下の揃え(v795: 余白があれば余白の中、無ければ画面の端が基準)。押すたびに 上→中央→下。その字幕(グループならまとめて)だけ */
-function alOf(g){const p=g&&g.pz?stP(g):null;return g&&g.al||(p&&p.va)||'c'}
-function tapAl(g){const p=g.pz?stP(g):null;if(!p){showFn('「位置」を設定した字幕テンプレートで使えます');return}
-  const n=ALN[(ALN.indexOf(alOf(g))+1)%3];rowsOf(g).forEach(x=>{x.al=n});tapDone(ALT[n]);try{tzDraw()}catch(_){}}
-function tapInv(g){const on=!g.inv;rowsOf(g).forEach(x=>{if(on)x.inv=true;else delete x.inv});tapDone(on?'白黒反転':'白黒もとに戻す')}
 const ANS=['type','pop','slide','zoom','spin'],ANN={'':'動きなし',type:'タイプ',pop:'ポップ',slide:'スライド',zoom:'ズーム',spin:'回転'};
 function tapAn(g){if(g.fr||g.grp||g.bl||SPK(g)==='b'){showFn('太字・枠には動きを付けられません');return}
   const i=g.anU?ANS.indexOf(g.an):-1,n=ANS[i+1];if(n){g.an=n;g.anU=1}else{g.an='';delete g.anU}tapDone(ANN[g.an||'']);if(g.an){const a=g.a;setTimeout(()=>{try{showAt(a+0.01)}catch(_){}},10)}}
-function tapSeOld(g){/* v557: 使わない(字幕テンプレートの tapSe へ) */const L=SE.filter(x=>x.tap),C=(L.length?L:SE);if(!C.length){showFn('SEが登録されていません（⚙設定のSE）');return}
-  const i=C.findIndex(x=>x.id===g.se),n=C[i+1];if(n){g.se=n.id;sePlay(n.id)}else delete g.se;tapDone(n?'♪ '+n.n:'SEなし')}
 /* v552: 中色・外色(タップごとに 白→黄→赤→青→緑→黒→元の色) */
 const COLS=[['白','#ffffff'],['黄','#ffe14d'],['赤','#ff4040'],['青','#3fa0ff'],['緑','#3ddc6a'],['黒','#000000']];
-const colNext=(g,k)=>{const i=COLS.findIndex(c=>c[1]===g[k]),n=COLS[i+1];if(n)g[k]=n[1];else delete g[k];return n?n[0]:'元の色'};
-function tapCol(g,k){const n=colNext(g,k);save();showOv(pos);showFn((k==='ci'?'中色: ':'外色: ')+n)}
 /* ポップアップ(再生画面は隠さない。top=画面の上からの位置) */
 function s4Pop(top,title){const old=document.getElementById('t_pop');if(old)old.remove();{const a=document.getElementById('t_stAr');if(a)a.remove()}const w=document.createElement('div');w.id='t_pop';top=Math.round(Math.max(0,top));
   w.className='ui';/* v564: 共通の見た目 */w.style.cssText='position:fixed;left:6px;right:6px;top:'+top+'px;z-index:800;max-height:calc(100vh - '+top+'px - 8px);overflow:auto;padding:4px 8px 8px;box-sizing:border-box';
@@ -1168,14 +1156,6 @@ function s4Pop(top,title){const old=document.getElementById('t_pop');if(old)old.
   w.sw=(c,f)=>{const b=document.createElement('button');b.type='button';b.style.cssText='min-width:52px;min-height:40px;border:2px solid var(--line);border-radius:8px';const p=v=>{b.style.background=v||'transparent';b.textContent=v?'':'元'};p(c);b.onclick=()=>p(f());return b};
   return w}
 /* v552: 字幕ページを離れたらポップアップを閉じる */new MutationObserver(()=>{if(document.getElementById('s4').hidden){const w=document.getElementById('t_pop');if(w)w.remove();const a=document.getElementById('t_stAr');if(a)a.remove()}}).observe(document.getElementById('s4'),{attributes:true,attributeFilter:['hidden']});
-/* 外枠: 波形の一番上とそろえて出す。外の線の太さ・色、影の濃さ・色 */
-function popOut(g){const wf=$('wf');const w=s4Pop(wf?wf.getBoundingClientRect().top:200,'外枠（この字幕だけ）');const up=()=>{showOv(pos)};
-  const sw=w.rng(0,30,g.cw!=null?g.cw:(g.co?6:0),v=>v+'px');sw.oninput=()=>{g.cw=+sw.value;up()};sw.onchange=()=>save();
-  const sc=w.sw(g.co,()=>{colNext(g,'co');save();up();return g.co});w.row('外の線',sw,sw._o,sc);
-  const sp=w.rng(0,100,g.chp!=null?g.chp:0,v=>v+'%');sp.oninput=()=>{g.chp=+sp.value;up()};sp.onchange=()=>save();
-  const shc=w.sw(g.chc,()=>{colNext(g,'chc');save();up();return g.chc});w.row('影',sp,sp._o,shc);
-  const rs=document.createElement('button');rs.type='button';rs.textContent='元に戻す';rs.style.cssText='width:100%;min-height:44px;margin-top:4px';
-  rs.onclick=()=>{['cw','co','chp','chc'].forEach(k=>delete g[k]);save();up();w.remove();showFn('外枠を元に戻しました')};w.appendChild(rs)}
 /* SEの設定: 波形の一番下とそろえて出す。SEを選ぶ・音量・エコー・波形(位置と鳴る長さ)・テンプレートに上書き/新規作成/決定 */
 async function popSe(g,id0,sn){sn=sn||1;const K=sn>1?String(sn):'',F=seF(sn),gv=()=>sn>1?seV(g,sn):g;if(!SE.length){showFn('SEが登録されていません（⚙設定のSE）');return}
   /* v559: SE一覧の「調整」から開く(id0=そのSE) */let id=id0&&SE.some(x=>x.id===id0)?id0:g[F]&&SE.some(x=>x.id===g[F])?g[F]:((SE.find(x=>x.tap)||SE[0]).id),P=g[F]===id?seP(gv(),id):seP(null,id);
@@ -1341,11 +1321,6 @@ function stEdFoot(w,back,reset,redraw){const f=document.createElement('div');f.c
   const rs=stBtn('初期設定に戻す',()=>stYN('初期設定に戻しますか？\n（「保存」を押すまでは「やめる」で元に戻せます）',()=>{stArOff();reset();stSave(stAll());try{showOv(pos)}catch(_){}redraw();showFn('初期設定に戻しました')}),'');rs.id='t_edRs';
   const ok=stBtn('保存',()=>{const e=w.ent,chg=!!e&&e.o!==JSON.stringify(stAll());stSave(stAll());try{save()}catch(_){}if(e&&e.uh&&UH.length>e.uh+1)UH.splice(e.uh,UH.length-e.uh-1);out();if(chg)showFn('設定内容が保存されました')},'');ok.className='primary';ok.id='t_edOk';
   f.append(no,rs,ok);w.appendChild(f);return f}
-/* v708: □デフォルト(字幕を作った時に最初に使うもの)。字幕テンプレートごとに dsy(スタイル)・dpz(位置)・dfk(フォント)=id。無し=元の */
-const STDK={sty:'dsy',pos:'dpz',font:'dfk',se:'dse'};/* v711: SEも */
-function stDefBox(k0,kind,id,redraw){const K=STDK[kind],l=document.createElement('label');l.className='stDf';l.style.cssText='display:flex;align-items:center;gap:3px;font-size:11px;flex:none;white-space:nowrap;cursor:pointer';
-  const c=document.createElement('input');c.type='checkbox';c.style.cssText='width:20px;height:20px;margin:0';c.checked=(stAll()[k0][K]||'')===id;c.setAttribute('aria-label','デフォルト');
-  c.onchange=()=>{const o=stAll();if(c.checked&&id)o[k0][K]=id;else delete o[k0][K];stSave(o);redraw()};l.onclick=e=>e.stopPropagation();l.append(c,'デフォルト');return l}
 /* v893: □デフォルトは廃止。一覧の行を長押し(0.45秒)して上下に動かす=順番を変える。ボタンで呼ぶ時は上から順に回す。
    v895: 「元のスタイル」の行は廃止。新しい字幕には一番上のスタイルが入る。SEは新しい字幕には入れない。前のデフォルト(dsy/dse)は一番上へ移す */
 const styMig=T=>{if(!T||!Array.isArray(T.sty))return T;if('dsy' in T){const id=T.dsy;delete T.dsy;const i=T.sty.findIndex(z=>z.id===id);if(id&&i>=0){T.sty.unshift(...T.sty.splice(i,1));T.oi=1}else T.oi=0}
@@ -1513,8 +1488,6 @@ function stSync(g){const p=stP(g);if(p)stPz(g,p)}
 /* 指で動かした時: 位置テンプレートを編集中ならテンプレートに書く。そうでなければこの字幕だけ(テンプレートから外す) */
 const stEditing=g=>{const w=document.querySelector('#t_pop[data-ed],#t_pop .stPx[data-ed]');return !!(w&&w.dataset.ed&&g&&w.dataset.ed===g.pz&&stP(g))};
 function stDrag(g){if(!g.pz)return;const p=stP(g);if(p&&stEditing(g)){p.x=+(g.ox||0).toFixed(4);p.y=+(g.oy||0).toFixed(4);p.s=+(g.osc||1).toFixed(3)}else delete g.pz}
-function tapPos(g){const P=stAll()[STK(g)].pos;if(!P.length){showFn('位置が登録されていません（長タップで登録）');return}
-  const n=P[P.findIndex(p=>p.id===g.pz)+1];if(n)stPz(g,n);else stPosClr(g);save();showOv(pos);showFn(n?n.n:'元の位置')}
 /* 位置のポップアップ: 「名前✏️」「編集」「削除」の行 ＋「登録」「❌」 */
 function popPos(g){const w=stPop(g,'位置');w.dataset.kind='pos';stSnap(w);w.redo=()=>stList(w,g);stList(w,g)}
 function stList(w,g){const k0=w.k0;delete w.dataset.ed;stArOff();w.body.innerHTML='';[...w.children].forEach(c=>{if(c!==w.firstChild&&c!==w.body)c.remove()});
@@ -2978,10 +2951,6 @@ function cutPv(side){const t=pos;let x,y,sub=false;
   if(window.vcutMode){const f=fromV(t);if(!f){cutPrev=null;drawWf();return}const r=f.r,M=mkLim(r,t);x=side>0?t:M.x0;y=side<0?t:M.y1}
   else{const g=subsL().find(q=>t>=q.a&&t<=q.b);if(!g){cutPrev=null;drawWf();return}sub=true;x=side>0?t:g.a;y=side<0?t:g.b}
   cutPrev={x,y,sub};drawWf()}
-/* 字幕だけ: 分割 */
-function subSplit(t){const g=subsL().find(q=>t>q.a+0.1&&t<q.b-0.1);if(!g){st('再生ヘッドを字幕クリップの中に合わせてください');return}
-  const ch=[...g.t];if(ch.length<2){st('1文字なので分割できません');return}const k=Math.max(1,Math.min(ch.length-1,Math.round((t-g.a)/(g.b-g.a)*ch.length)));const g2={...g,a:t,t:ch.slice(k).join('')};delete g2.w;delete g2.words;['ka','oa','ca','va','vka','voa'].forEach(z=>delete g2[z]);
-  g.t=ch.slice(0,k).join('');delete g.w;delete g.words;g.b=t;delete g.cb;delete g.kb;delete g.ob;const L=cur.list;L.splice(L.indexOf(g)+1,0,g2);sel=g2;save();drawResults();drawWf();st('分割しました')}
 /* 字幕だけ: 削除して隣を伸ばす。side=1 再生ヘッドから後ろ、-1 前、0 クリップごと */
 function subDel(t,side){const L=subsL(),g=L.find(q=>t>=q.a&&t<=q.b);if(!g){st('再生ヘッドを字幕クリップの中に合わせてください');return}const S=uhSnap(),i=L.indexOf(g),p=L[i-1],n=L[i+1],adj=(x,y)=>Math.abs(x-y)<0.35;
   if(side===0||(side>0&&t<=g.a+0.05)||(side<0&&t>=g.b-0.05)){cur.list.splice(cur.list.indexOf(g),1)}/* v887: 消した所は空けたまま(隣の字幕を伸ばさない) */
@@ -3280,11 +3249,9 @@ addEventListener('resize',()=>{if(!$('pl').closest('main').hidden)drawWf()});
   const c=document.createElement('button');c.textContent='閉じる';c.onclick=close;b.append(p,c)})}})}
 /* v199: 画面タップでの再生は無し */
 const save=()=>saveR(view.m,cur.r);
-function nextAfter(g){const it=withGaps(cur.list);return it.find(x=>x.a>=g.b-0.01&&x!==g)||null}
 /* v229: グループの先頭の行を消す時は、枠・見出し・位置・フォントを次の行へ引き継ぐ */
 const GHK=['fr','exs','ttl','ox','oy','osc','fk','fnt'];
 function grpPass(list,g){if(!g||!g.grp)return;const gm=grpOf(list,g);if(gm[0]!==g||gm.length<2)return;const n=gm[1];GHK.forEach(k=>{if(g[k]!==undefined)n[k]=g[k];else delete n[k]})}
-function delSub(){if(!sel||sel.gap)return;const g=sel,n=nextAfter(g);grpPass(cur.list,g);cur.list.splice(cur.list.indexOf(g),1);if(g.bl&&window.blankDel){window.blankDel(g.ka);reJob()}sel=n&&!n.gap?n:{a:g.a,b:g.b,gap:true};save();drawResults()}
 /* v246: 空白縦/横 = この行のすぐ後ろに黒い空白(2秒)を挿入して、テンプレートの文字の行を入れる */
 /* v265: どの行からも使われなくなった空白は、タイムラインからも消して時間を詰める */
 function blSync(){const key=(JOB.find(r=>!r.blank)||{}).key;if(!key||!window.blankKeep)return;const keep=new Set();let ch=false;

@@ -241,8 +241,6 @@ async function bgmNext(it){
   _M.flashSel('♪ '+bgmName(songs[k].n)+'（'+(k+1)+'/'+songs.length+'）');
   if(was)_M.togglePlay();
 }
-/* v639: 登録・削除は長押しと同じ画面(曲タップ=試し聞き) */
-function bgmManage(){bgmAddDlg(null)}
 function bgmLaneLP(ln){
   ln.addEventListener('pointerdown',e=>{
     if(e.target!==ln||_M.multiMode||_M.roLane(6))return;/* v1001: 🧲の目印(←↔→)が出ている時の長押しは長さを変えるスライド。曲の窓は出さない */if(_M.tlJG||window.tlJB)return;const id=e.pointerId,sx=e.clientX,sy=e.clientY;let fired=false;

@@ -16,16 +16,6 @@ function askDelete(it){
   const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
   const del=document.createElement('button');del.textContent='削除';del.style.cssText='min-height:52px;background:var(--warn);color:#fff;border-color:var(--warn);font-size:16px';
   const ca=document.createElement('button');ca.textContent='やめる';ca.style.cssText='min-height:52px;font-size:16px';
-  let aio=null;
-  /* v841: 🗑の窓のイン・アウトは無くした(削除の確認だけ) */
-  if(false){
-    aio=document.createElement('div');aio.className='aio';
-    [['イン','ain',_M.aIn],['アウト','aout',_M.aOut]].forEach(([lb,key,fn])=>{const b=document.createElement('button');b.textContent=lb;
-      const paint=()=>b.setAttribute('aria-pressed',String(fn(it)));paint();
-      b.onclick=()=>{_M.pushHist();it[key]=!fn(it);paint();_M.renderLanes();_M.renderPreview();_M.seekGlobal(_M.gt)};aio.appendChild(b)});
-    const lab=document.createElement('div');lab.style.cssText='font-size:12px;color:var(--muted);text-align:center;margin-top:-6px';lab.textContent='登場(イン)・退場(アウト)の動きを使う';
-    aio=[aio,lab];
-  }
   const close=()=>w.remove();
   ca.onclick=close;
   del.onclick=()=>{
@@ -39,6 +29,6 @@ function askDelete(it){
     _M.renderLanes();_M.renderPreview();_M.seekGlobal(_M.gt);if(keepSub)_M.drawEdList();
   };
   w.addEventListener('click',e=>{if(e.target===w)close()});
-  row.append(del,ca);card.append(msg);if(aio)card.append(...aio);card.append(row);w.appendChild(card);document.body.appendChild(w);
+  row.append(del,ca);card.append(msg);card.append(row);w.appendChild(card);document.body.appendChild(w);
 }
 return{askDelete}};

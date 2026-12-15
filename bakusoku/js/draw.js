@@ -276,14 +276,6 @@ const BIG={
   pop_tate:{v:1,fs:130,x:.8,y:.5,mode:'pop',rot:3},
   pop_yoko:{v:0,fs:130,x:.5,y:.5,mode:'pop',rot:-3}
 };
-function panel(g,x,y,w,h,k){g.fillStyle='rgba(14,22,44,.9)';_M.rr(g,x,y,w,h,14*k);g.fill();
-  g.fillStyle='#ff8a2a';g.fillRect(x+16*k,y+h-10*k,w-32*k,5*k)}
-function paintTxt(g,st,fs,s,x,y){
-  if(st.mode==='outline'){g.lineWidth=fs*.16;g.strokeStyle='#000';g.strokeText(s,x,y);g.fillStyle='#fff';g.fillText(s,x,y)}
-  else if(st.mode==='pop'){g.lineWidth=fs*.24;g.strokeStyle='#ff4f9a';g.strokeText(s,x+fs*.06,y+fs*.09);
-    g.lineWidth=fs*.2;g.strokeStyle='#1b2a6b';g.strokeText(s,x,y);g.fillStyle='#ffe14a';g.fillText(s,x,y)}
-  else{g.fillStyle='#fff';g.fillText(s,x,y)}
-}
 function bigText(g,W,H,u,it,since,until,s){
   let raw=(it.text||'').replace(/\r/g,'');
   if(!raw.trim()){if(it===_M.selItem&&document.body.classList.contains('editing'))raw='サンプル';else return}

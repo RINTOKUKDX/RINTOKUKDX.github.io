@@ -1,4 +1,4 @@
-/* v1115: 部品分け 本体から切り出し — タイムラインの🧲(引っ付く)とつなぎ目のスライド(clipEdges・tlMag・tlJoint・magnetSnap)(tools/extract-part.js で作った)。
+/* v1115: 部品分け 本体から切り出し — タイムラインの🧲(引っ付く)とつなぎ目のスライド(clipEdges・tlMag・tlJoint)(tools/extract-part.js で作った)。
    window.BKTlMag(_M) で中身を作る。_M は本体の受け渡し口(本体の名前を _M.名前 で今の値として読む・書く)。
    本体が使う名前を返す。 */
 window.BKTlMag=function(_M){
@@ -66,7 +66,6 @@ function tlMagDraw(){const cv=_M.$('cv');if(!cv)return;cv.querySelectorAll('.tmk
   const s=document.createElement('span');s.textContent=m.k==='both'?'↔':m.k==='R'?'←':'→';s.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:'+c+';font:bold 14px/20px sans-serif;width:30px;text-align:center;border-radius:6px';
   e.appendChild(s);ln.appendChild(e)}
 
-/* v672: マグネット。t を、クリップの端に近ければ端へ吸い付かせる(thr=秒、st.sn=今吸い付いている端。吸い付いた瞬間に軽く振動) */function magnetSnap(t,thr,st){let best=null,bd=thr;for(const E of clipEdges()){const d=Math.abs(E-t);if(d<=bd){bd=d;best=E}}if(best!=null)t=best;if(best!==st.sn){if(best!=null)try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}st.sn=best}return t}
 /* 元の場所で動く文(本体が _tlMag.$run() で呼ぶ) */
 function $run(){
 window.tlMagAt=tlMagAt;
